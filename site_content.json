@@ -1,16 +1,16 @@
 {
- "_help": "EDIT ME. Skelby's jokes and settings. Rebuild (python3 generate.py) after editing. Lookup order for a page: 1) by_path (exact URL) 2) by_path_contains (first key found inside the URL) 3) default list, shown on only default_coverage (0-1) of the remaining tool pages. A page's joke is chosen by a stable hash so it does not change between builds. Add as many jokes per list as you like. Set jokes_enabled to false to remove Skelby everywhere.",
+ "_help": "Help. Me.",
  "jokes_enabled": true,
  "mascot_name": "Skelby",
  "bubble_title": "Skelby says",
  "tagline": "Skele-Tools, No login, No Paywall.",
  "default_coverage": 0.4,
  "home_jokes": [
-  "Everything here runs in your browser. No sign-up, no tracking. I don't know what the hell that means, but hey, at least they're not tracking you. Help me, please. I live alone in a cold closet with nothing.",
-  "Welcome! Take your time. I have all the time in the afterlife! Big thanks to that drunk bus driver."
+  "Everything here runs in your browser. No sign-up, no tracking. I don't know what the hell that means, but hey, at least they're not tracking you like me. Help me, please.",
+  "Welcome! Take your time. I have all the time here in the afterlife thanks to that drunken bus driver."
  ],
  "not_found_jokes": [
-  "This page is gone. Like my wife... my organs... my freedom... my self-respect and dignity..."
+  "This page is gone. Like my wife... my organs... my freedom... my self-respect and dignity... Ok yeah the dev is probably just lazy."
  ],
  "by_path": {
   "/miles-to-kilometers/": [
@@ -25,11 +25,11 @@
    "I prefer Kelvin, personally. #ScienceSkeletonWhoseWifeLeftHim!"
   ],
   "/pounds-to-kilograms/": [
-   "My wife said I needed to lose weight. I don't think this is what she had in mind."
+   "My wife said I needed to lose weight. I don't think this is what she had in mind. I think she is definitely happy with this though."
   ],
   "/feet-to-meters/": [
    "Mmm. Feet.",
-   "I used to have two perfectly good feet. Now look at me."
+   "I used to have two perfectly good feet. Now look at me... Actually I wonder if someone would be willing to buy any skeleton feet content...?"
   ],
   "/currency-converter/": [
    "Convert currencies to each other! When I was 12, my dad gave me 20 bucks to spend on myself. He later got shot in the leg and we had no money, so I had to give up my 20 bucks. He survived, though!"
@@ -41,25 +41,23 @@
    "Merging PDFs? I remember when I got my first car. I was so excited I merged without looking. Kinda surprised I didn't die sooner."
   ],
   "/split-pdf/": [
-   "Splitting PDFs? Please don't mention anything related to splitting near me. That divorce really hurt me."
+   "Splitting PDFs? Please don't mention anything related to splitting near me. That divorce really hurt me.",
+   "Splitting PDFs? Hope you had a prenup first... Otherwise you'll end up like me."
   ],
   "/time-zone-converter/": [
-   "Time zones don't bother me. I used to wait so long for her to reply that I lost count."
+   "Time zones don't bother me, I don't really have any international (or national) skeleton friends.. not that it matters.. I used to wait so long for her to reply that I lost my sense of time... And that was when I was still 'Alive'."
   ],
   "/photo-editor/": [
-   "Man, I remember my old camera... I miss all my old Polaroids. They were the only thing that made me truly happy, besides her... Now I live in a closet, which is kinda cool, I guess."
+   "Man, I remember my old camera... I miss all my old Polaroids. They were the only thing that made me truly happy, besides her... Now I live in a closet, which is a little cool? I guess?"
   ],
   "/age-calculator/": [
-   "When I was 15, my family got me a pet called Steve. He died two days later when he crossed the street. He got hit by a bus. Funny how ironic that is."
+   "When I was 15, my family got me a pet called Steve. He died two days later when he crossed the street. He got hit by a bus. How ironic that is."
   ],
   "/mortgage-calculator/": [
    "A 30-year mortgage? Well, I don't even own a house since the divorce."
   ],
   "/word-counter/": [
    "I'm a man of few words, or rather a skeleton of few words. That divorce really hurt me."
-  ],
-  "/metronome/": [
-   "Keeping the beat is easy... Who am I even lying to? It's not..."
   ],
   "/virtual-piano/": [
    "I used to play the piano in my teenage years! It used to calm me down a lot! That was until my family sold it, of course."
@@ -73,8 +71,7 @@
  },
  "by_path_contains": {
   "pdf": [
-   "Working with PDFs? I know a thing or two about being flattened.",
-   "Splitting PDFs? Hope you had a prenup first... Otherwise you'll end up like me."
+   "Working with PDFs? I know a thing or two about being flattened, atleast if a bus is involved.",
   ],
   "download-time": [
    "Slow connection? Relatable. I also had bad internet before I died. It's one of the three things I'm still mad about: \"the divorce,\" \"being hit by a bus,\" and \"my bad internet.\""

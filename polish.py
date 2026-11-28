@@ -140,7 +140,8 @@ def polish_file(fp):
             '<meta property="og:url" content="%s"><meta property="og:site_name" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">%s') % (
             PREFIX, PREFIX, FAV, PREFIX, PREFIX, PREFIX, PREFIX, noidx, esc(url), esc(SITE), OGIMG, esc(t1), esc(d1), OGIMG, ld)
-    h = h.replace("</head>", head + "</head>", 1)
+    _vf = "".join('<meta name="%s" content="%s">' % (n, esc(cfg[k])) for k, n in (("google_site_verification", "google-site-verification"), ("bing_site_verification", "msvalidate.01")) if cfg.get(k)) if path == "/" else ""
+    h = h.replace("</head>", head + _vf + "</head>", 1)
     _lg = _lm.group(1) if _lm else "en"
     h = h.replace('<html lang="en">', '<html lang="%s"%s data-b="%s" data-s="%s">' % (_lg, ' dir="rtl"' if _lg == "ar" else "", PREFIX, esc(SITE)), 1)
     _al = globals().get("STUDY_ALTS", {}).get(path)
@@ -181,6 +182,10 @@ for _f in ("ui.css", "ui.js", "features.js", "shot.js", "html-to-image.js", "LIC
     _src = os.path.join(ROOT, "static", _f)
     if os.path.exists(_src): shutil.copy(_src, os.path.join(OUT, "assets", _f))
 
+_PUB = os.path.join(ROOT, "public")
+if os.path.isdir(_PUB):
+    for _f in os.listdir(_PUB):
+        if not _f.startswith((".", "_")) and os.path.isfile(os.path.join(_PUB, _f)): shutil.copy(os.path.join(_PUB, _f), os.path.join(OUT, _f))
 _ALIAS = {"lbs": "pound", "lb": "pound", "ft": "foot", "feet": "foot", "'": "foot", "in": "inch", "inches": "inch", '"': "inch", "kph": "kilometer per hour", "kmh": "kilometer per hour", "kmph": "kilometer per hour",
           "c": "degree Celsius", "°c": "degree Celsius", "celsius": "degree Celsius", "centigrade": "degree Celsius", "f": "degree Fahrenheit", "°f": "degree Fahrenheit", "fahrenheit": "degree Fahrenheit", "k": "kelvin",
           "kilometre": "kilometer", "kilometres": "kilometer", "metre": "meter", "metres": "meter", "centimetre": "centimeter", "centimetres": "centimeter", "millimetre": "millimeter", "millimetres": "millimeter",

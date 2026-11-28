@@ -23,5 +23,5 @@
       "url": ""
     }
   },
-  "skip_modules": ["unicode", "currency", "sourced", "tz"]
+  "skip_modules": ["unicode", "currency", "sourced"]
 }

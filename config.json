@@ -1,0 +1,27 @@
+{
+  "site_name": "BareBoneTools",
+  "domain": "https://SkeleUtils.github.io",
+  "contact_email": "SkeleUtils@gmail.com",
+  "adsense_client": "",
+  "adsense_slot": "",
+  "analytics_domain": "",
+  "affiliate_links": {
+    "length": {
+      "text": "Browse tape measures & rulers",
+      "url": ""
+    },
+    "weight": {
+      "text": "Browse kitchen & body scales",
+      "url": ""
+    },
+    "temperature": {
+      "text": "Browse digital thermometers",
+      "url": ""
+    },
+    "volume": {
+      "text": "Browse measuring cups & jugs",
+      "url": ""
+    }
+  },
+  "skip_modules": ["unicode", "currency", "sourced", "tz"]
+}

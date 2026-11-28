@@ -1,0 +1,126 @@
+{
+ "_help": "EDIT ME. Skelby's jokes and settings. Rebuild (python3 generate.py) after editing. Lookup order for a page: 1) by_path (exact URL) 2) by_path_contains (first key found inside the URL) 3) default list, shown on only default_coverage (0-1) of the remaining tool pages. A page's joke is chosen by a stable hash so it does not change between builds. Add as many jokes per list as you like. Set jokes_enabled to false to remove Skelby everywhere.",
+ "jokes_enabled": true,
+ "mascot_name": "Skelby",
+ "bubble_title": "Skelby says",
+ "tagline": "Skele-Tools, No login, No Paywall.",
+ "default_coverage": 0.4,
+ "home_jokes": [
+  "Everything here runs in your browser. No sign-up, no tracking. I don't know what the hell that means, but hey, at least they're not tracking you. Help me, please. I live alone in a cold closet with nothing.",
+  "Welcome! Take your time. I have all the time in the afterlife! Big thanks to that drunk bus driver."
+ ],
+ "not_found_jokes": [
+  "This page is gone. Like my wife... my organs... my freedom... my self-respect and dignity..."
+ ],
+ "by_path": {
+  "/miles-to-kilometers/": [
+   "Miles, kilometers, whatever you call 'em... they're all absolute units, unlike me, a weak, fragile skeleton..."
+  ],
+  "/fahrenheit-to-celsius/": [
+   "Cold? Just like my heart after she left me with nothing.",
+   "I prefer Kelvin, personally. #ScienceSkeletonWhoseWifeLeftHim!"
+  ],
+  "/celsius-to-fahrenheit/": [
+   "Cold? Just like my heart after she left me with nothing.",
+   "I prefer Kelvin, personally. #ScienceSkeletonWhoseWifeLeftHim!"
+  ],
+  "/pounds-to-kilograms/": [
+   "My wife said I needed to lose weight. I don't think this is what she had in mind."
+  ],
+  "/feet-to-meters/": [
+   "Mmm. Feet.",
+   "I used to have two perfectly good feet. Now look at me."
+  ],
+  "/currency-converter/": [
+   "Convert currencies to each other! When I was 12, my dad gave me 20 bucks to spend on myself. He later got shot in the leg and we had no money, so I had to give up my 20 bucks. He survived, though!"
+  ],
+  "/password-generator/": [
+   "I used to use the same password for everything. I got hacked once, and the hacker sent some messages to my ex-wife. Wait... that was me. He just stole my money."
+  ],
+  "/merge-pdf/": [
+   "Merging PDFs? I remember when I got my first car. I was so excited I merged without looking. Kinda surprised I didn't die sooner."
+  ],
+  "/split-pdf/": [
+   "Splitting PDFs? Please don't mention anything related to splitting near me. That divorce really hurt me."
+  ],
+  "/time-zone-converter/": [
+   "Time zones don't bother me. I used to wait so long for her to reply that I lost count."
+  ],
+  "/photo-editor/": [
+   "Man, I remember my old camera... I miss all my old Polaroids. They were the only thing that made me truly happy, besides her... Now I live in a closet, which is kinda cool, I guess."
+  ],
+  "/age-calculator/": [
+   "When I was 15, my family got me a pet called Steve. He died two days later when he crossed the street. He got hit by a bus. Funny how ironic that is."
+  ],
+  "/mortgage-calculator/": [
+   "A 30-year mortgage? Well, I don't even own a house since the divorce."
+  ],
+  "/word-counter/": [
+   "I'm a man of few words, or rather a skeleton of few words. That divorce really hurt me."
+  ],
+  "/metronome/": [
+   "Keeping the beat is easy... Who am I even lying to? It's not..."
+  ],
+  "/virtual-piano/": [
+   "I used to play the piano in my teenage years! It used to calm me down a lot! That was until my family sold it, of course."
+  ],
+  "/coin-flip/": [
+   "Heads or tails? Don't worry, I'm not good at games."
+  ],
+  "/qr-code-generator/": [
+   "Scan it. It won't bite. I can't, personally. I'm missing a lot of teeth. I think I lost them when that bus hit me."
+  ]
+ },
+ "by_path_contains": {
+  "pdf": [
+   "Working with PDFs? I know a thing or two about being flattened.",
+   "Splitting PDFs? Hope you had a prenup first... Otherwise you'll end up like me."
+  ],
+  "download-time": [
+   "Slow connection? Relatable. I also had bad internet before I died. It's one of the three things I'm still mad about: \"the divorce,\" \"being hit by a bus,\" and \"my bad internet.\""
+  ],
+  "temperature": [
+   "Cold? Wear socks then! Socks are really nice when they don't have holes in 'em!"
+  ],
+  "weight": [
+   "I'm actually kinda fat for a skeleton. Not that I care, though. I'm dead. I have better things to be concerned about."
+  ],
+  "password": [
+   "I once won an online lottery. I was so happy, then my house got struck by lightning, bricking my PC, and I didn't remember my password."
+  ],
+  "image": [
+   "Your pictures are safe, don't worry. When I was in college, a picture of my bone got leaked, and they used to call me Smallbone Boy. That really hurt me."
+  ],
+  "gta-6": [
+   "I'd play GTA 6, but I bet I'd get no wanted levels. Even the game doesn't want me."
+  ],
+  "unicode": [
+   "So many symbols. Have fun putting those in your TikTok display name. Speaking of which, I always wanted to have kids. Well, you can't have those when you're dead."
+  ],
+  "study": [
+   "Studying? The only time I did that was when I was studying to become a technician to win back my wife. I got hit by a bus on my way to the training center."
+  ],
+  "json": [
+   "I had a friend named Jason once. I can't believe that guy outlived me. Hope he gets shot in the leg."
+  ],
+  "calculator": [
+   "I was never the brightest at math. I calculated my taxes incorrectly once and paid a lot of extra money. Maybe my wife was right to leave me..."
+  ],
+  "converter": [
+   "Converting is easy. I did it from a person to a skeleton, and it only took one bus with a drunk driver!"
+  ],
+  "mouse-sensitivity": [
+   "Trying to improve your aim, eh? I remember going on a school trip in middle school. It was a hunting site, and the dummy was broken that day, so my classmates just used me as the dummy... They told me it wouldn't leave a mark, but I still have a dent in my head from that day, and I'm dead."
+  ],
+  "godot": [
+   "Making a game? I always wanted to make a game, I mean it. But instead I'm stuck making dumb jokes for a site no one will even use, just to be able to live comfortably... I really did die even before that bus hit me."
+  ]
+ },
+ "default": [
+  "Everything here runs in your browser. No sign-up, no tracking. I don't know what the hell that means, but hey, at least they're not tracking you. Help me, please.",
+  "I would help with my hands, but I only have bones... This is dumb. Why did I even say this?? Here, man, let me help ya.",
+  "Do you have any cute skeleton friends? I'm tired of being in the closet.",
+  "I checked the numbers twice. I had the time, since I'm, like, dead and stuff.",
+  "My skeleton wife left me. The bus should have hit her instead... Who am I kidding? It's all my fault..."
+ ]
+}

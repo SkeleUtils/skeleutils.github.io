@@ -1,0 +1,7 @@
+{
+ "_help": "EDIT ME. Override a tool page's intro paragraph and Google description. Format: \"/url/\": \"New intro text\"  OR  \"/url/\": {\"intro\": \"...\", \"meta\": \"...\"}. If only intro is given it is also used (trimmed to 155 chars) as the meta description. Every build writes tool_descriptions.default.json listing the current text of every tool page: copy lines from it into this file and change them. Rebuild with python3 generate.py.",
+ "/example-url-you-can-delete/": {
+  "intro": "Text shown under the page title.",
+  "meta": "Text shown in Google results."
+ }
+}

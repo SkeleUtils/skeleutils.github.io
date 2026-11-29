@@ -386,6 +386,7 @@ today = datetime.date.today().isoformat()
 write("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
       "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>" for u in urls) + "</urlset>")
 write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+
 if cfg["adsense_client"]:
     write("/ads.txt", f"google.com, {cfg['adsense_client'].replace('ca-','')}, DIRECT, f08c47fec0942fa0\n")
 open(os.path.join(OUT, ".nojekyll"), "w").close()

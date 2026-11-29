@@ -41,24 +41,54 @@ CARDS = [("🧰", "Niche tools", "/niche-tools/", "Sourdough, pace, Ohm's law, p
 CARDS = [c for c in CARDS if _has(c[2])]
 HUB_OF = {}  # path -> hub path for "explore more" exclusion (from breadcrumb registry)
 for _p, _tr in CR.items(): HUB_OF[_p] = _tr[-1][1]
-def _card(c): return '<a class="card" href="%s%s"><span class="em" aria-hidden="true">%s</span><span><b>%s</b><small>%s</small></span></a>' % (PREFIX, c[2], c[0], esc(c[1]), esc(c[3]))
+def _card(c): return '<a class="card" href="%s%s">%s<span><b>%s</b><small>%s</small></span></a>' % (PREFIX, c[2], _bdg(c), esc(c[1]), esc(c[3]))
 LOGO = '<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a627c"/><stop offset="1" stop-color="#2a3b4d"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lg)"/><g transform="translate(6.4 12) scale(.8)"><path d="M32 4C18 4 9 14 9 27c0 8 4 13 9 16v7c0 2 1 4 3 4h22c2 0 3-2 3-4v-7c5-3 9-8 9-16C55 14 46 4 32 4z" fill="#f3efe4" stroke="#1f2430" stroke-width="3" stroke-linejoin="round"/><ellipse cx="22" cy="27" rx="7" ry="8" fill="#1f2430"/><ellipse cx="42" cy="27" rx="7" ry="8" fill="#1f2430"/><circle cx="24" cy="25" r="2" fill="#f3efe4"/><circle cx="44" cy="25" r="2" fill="#f3efe4"/><path d="M32 33l-3.5 7h7z" fill="#1f2430"/><path d="M22 50v-6M28 50v-6M34 50v-6M40 50v-6" stroke="#1f2430" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><path d="M15 24C15 12 24 6 32 6s17 6 17 18z" fill="#e8741a" stroke="#8a3a02" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="22" width="44" height="5" rx="2.5" fill="#cc6410" stroke="#8a3a02" stroke-width="2"/><rect x="29" y="6" width="6" height="10" rx="1.5" fill="#f5a35a"/>'
 LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true">' + LOGO + '</svg>'
 MASCOT = '<svg viewBox="0 0 64 64" width="58" height="58" role="img" aria-label="Skelby the skeleton mascot" style="flex:none"><g transform="translate(0 4) scale(1)"><g transform="translate(0 6)"><path d="M32 4C18 4 9 14 9 27c0 8 4 13 9 16v7c0 2 1 4 3 4h22c2 0 3-2 3-4v-7c5-3 9-8 9-16C55 14 46 4 32 4z" fill="#f3efe4" stroke="#1f2430" stroke-width="3" stroke-linejoin="round"/><ellipse cx="22" cy="27" rx="7" ry="8" fill="#1f2430"/><ellipse cx="42" cy="27" rx="7" ry="8" fill="#1f2430"/><circle cx="24" cy="25" r="2" fill="#f3efe4"/><circle cx="44" cy="25" r="2" fill="#f3efe4"/><path d="M32 33l-3.5 7h7z" fill="#1f2430"/><path d="M22 50v-6M28 50v-6M34 50v-6M40 50v-6" stroke="#1f2430" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><path d="M13 22C13 10 23 4 32 4s19 6 19 18z" fill="#e8741a" stroke="#8a3a02" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="22" width="44" height="5" rx="2.5" fill="#cc6410" stroke="#8a3a02" stroke-width="2"/><rect x="29" y="6" width="6" height="10" rx="1.5" fill="#f5a35a"/></g></svg>'
 FAV = 'data:image/svg+xml,' + '%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22fv%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%234a627c%22/%3E%3Cstop offset=%221%22 stop-color=%22%232a3b4d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22url%28%23fv%29%22/%3E%3Cg transform=%22translate%286.4 12%29 scale%28.8%29%22%3E%3Cpath d=%22M32 4C18 4 9 14 9 27c0 8 4 13 9 16v7c0 2 1 4 3 4h22c2 0 3-2 3-4v-7c5-3 9-8 9-16C55 14 46 4 32 4z%22 fill=%22%23f3efe4%22 stroke=%22%231f2430%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cellipse cx=%2222%22 cy=%2227%22 rx=%227%22 ry=%228%22 fill=%22%231f2430%22/%3E%3Cellipse cx=%2242%22 cy=%2227%22 rx=%227%22 ry=%228%22 fill=%22%231f2430%22/%3E%3Ccircle cx=%2224%22 cy=%2225%22 r=%222%22 fill=%22%23f3efe4%22/%3E%3Ccircle cx=%2244%22 cy=%2225%22 r=%222%22 fill=%22%23f3efe4%22/%3E%3Cpath d=%22M32 33l-3.5 7h7z%22 fill=%22%231f2430%22/%3E%3Cpath d=%22M22 50v-6M28 50v-6M34 50v-6M40 50v-6%22 stroke=%22%231f2430%22 stroke-width=%222.5%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cpath d=%22M15 24C15 12 24 6 32 6s17 6 17 18z%22 fill=%22%23e8741a%22 stroke=%22%238a3a02%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Crect x=%2210%22 y=%2222%22 width=%2244%22 height=%225%22 rx=%222.5%22 fill=%22%23cc6410%22 stroke=%22%238a3a02%22 stroke-width=%222%22/%3E%3Crect x=%2229%22 y=%226%22 width=%226%22 height=%2210%22 rx=%221.5%22 fill=%22%23f5a35a%22/%3E%3C/svg%3E'
+def _skel_inner(hat=True, tilt=-7):
+    o = "#1f2430"
+    g = ('<g stroke-linejoin="round" stroke-linecap="round"><path d="M50 14C29 14 15 29 15 47c0 11 5 19 13 24v9c0 6 5 9 10 9h24c5 0 10-3 10-9v-9c8-5 13-13 13-24C85 29 71 14 50 14z" fill="#f3efe4"/>'
+         '<path d="M72 71c8-5 13-13 13-24 0-12-6-22-15-28 5 7 8 15 7 24-1 12-6 21-14 26v7h9z" fill="#ddd5bf"/>'
+         '<path d="M50 14C29 14 15 29 15 47c0 11 5 19 13 24v9c0 6 5 9 10 9h24c5 0 10-3 10-9v-9c8-5 13-13 13-24C85 29 71 14 50 14z" fill="none" stroke="%s" stroke-width="4"/>'
+         '<ellipse cx="35" cy="50" rx="10.5" ry="11.5" fill="%s"/><ellipse cx="65" cy="50" rx="10.5" ry="11.5" fill="%s"/><circle cx="38" cy="47" r="3.6" fill="#f3efe4"/><circle cx="68" cy="47" r="3.6" fill="#f3efe4"/>'
+         '<path d="M50 62c-3 0-5 3-4 6 1 1 3 1 4-1 1 2 3 2 4 1 1-3-1-6-4-6z" fill="%s"/>'
+         '<path d="M33 76h34v7c0 3-2 5-5 5H38c-3 0-5-2-5-5z" fill="#fffdf5" stroke="%s" stroke-width="3.2"/><path d="M41.5 76v12M50 76v12M58.5 76v12" stroke="%s" stroke-width="2.6" fill="none"/>') % ((o,) * 6)
+    if not hat: g += '<path d="M63 16l-4 9 6 5-4 8" fill="none" stroke="%s" stroke-width="2.6"/>' % o
+    g += '</g>'
+    if hat:
+        g += ('<g transform="rotate(%s 50 38) translate(5 4) scale(.9)" stroke-linejoin="round" stroke-linecap="round"><path d="M20 38C20 17 34 8 50 8s30 9 30 30z" fill="#f28a1d" stroke="#6b2d00" stroke-width="4"/>'
+              '<path d="M27 34C27 21 36 14 47 13" fill="none" stroke="#ffc27a" stroke-width="4"/><rect x="44" y="6" width="12" height="26" rx="3" fill="#d9700f" stroke="#6b2d00" stroke-width="3"/>'
+              '<rect x="12" y="36" width="76" height="8" rx="4" fill="#d9700f" stroke="#6b2d00" stroke-width="4"/></g>') % tilt
+    return g
+def _skel_svg(cls="", bg=False, label=""):
+    b = ('<defs><linearGradient id="skbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a627c"/><stop offset="1" stop-color="#2a3b4d"/></linearGradient></defs><rect width="100" height="100" rx="18" fill="url(#skbg)"/><g transform="translate(9 11) scale(.82)">') if bg else "<g>"
+    a = ('role="img" aria-label="%s"' % label) if label else 'aria-hidden="true"'
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="%s" %s>%s%s</g></svg>' % (cls, a, b, _skel_inner())
+LOGO = _skel_svg("lgo").replace(' xmlns="http://www.w3.org/2000/svg"', "")
+MASCOT = _skel_svg("skm", label="Skelby the skeleton mascot").replace(' xmlns="http://www.w3.org/2000/svg"', "")
+BIGMASCOT = _skel_svg("skbig", label="Skelby the skeleton mascot").replace(' xmlns="http://www.w3.org/2000/svg"', "")
+FAV = "data:image/svg+xml," + __import__("urllib.parse").parse.quote(_skel_svg(bg=True), safe="/:=' ")
+open(os.path.join(ROOT, "static", "logo.svg"), "w").write(_skel_svg(bg=True))
+_BADGE = {"/niche-tools/": "Σ", "/study/": "ABC", "/editors/": "Ed", "/game-tests/": "ms", "/unicode/": "U+", "/gta-6-tools/": "VI", "/converters/": "⇄", "/cooking/": "tsp", "/currency-converter/": "$€", "/image-tools/": "PNG", "/pdf-tools/": "PDF",
+          "/qr-tools/": "QR", "/gaming-tools/": "GG", "/game-dev-tools/": "{}", "/music-tools/": "♪", "/art-tools/": "Ar", "/text-tools/": "</>", "/calculators/": "123", "/time-difference/": "UTC", "/timezone-converters/": "EST", "/monitor-sizes/": "px",
+          "/us-tax-reference/": "Tax", "/distance-between-cities/": "km", "/reference/": "Ref"}
+def _bdg(c):
+    k = list(_BADGE).index(c[2]) % 5 if c[2] in _BADGE else 0; t = _BADGE.get(c[2], c[1][:2])
+    return '<span class="bdg b%d%s" aria-hidden="true">%s</span>' % (k, " s" if len(t) > 2 else "", esc(t))
 HEADER = ('<a class="skip" href="#main">Skip to content</a><header class="hd"><div class="hdw"><a class="logo" href="%(p)s/">%(logo)s<span class="nm">%(site)s</span><span class="tg">%(tag)s</span></a>'
           '<details class="menu"><summary>☰ Browse tools</summary><nav class="mega" aria-label="Tool categories">%(mega)s</nav></details>'
           '<form class="sf" role="search" action="%(p)s/search/" method="get"><input type="search" name="q" placeholder="Search tools… (press / )" aria-label="Search all tools" autocomplete="off"><button type="submit">Search</button></form>'
           '<button class="shbtn" type="button" aria-label="Share this site">⤴ <span>Share</span></button></div></header>') % dict(
-    p=PREFIX, logo=LOGO, site=esc(SITE), tag=esc(TAGLINE), mega="".join('<a href="%s%s"><span class="em" aria-hidden="true">%s</span><span><b>%s</b><small>%s</small></span></a>' % (PREFIX, c[2], c[0], esc(c[1]), esc(c[3])) for c in CARDS))
+    p=PREFIX, logo=LOGO, site=esc(SITE), tag=esc(TAGLINE), mega="".join('<a href="%s%s">%s<span><b>%s</b><small>%s</small></span></a>' % (PREFIX, c[2], _bdg(c), esc(c[1]), esc(c[3])) for c in CARDS))
 def _footer():
     cols = [("Make & convert", ["/converters/", "/cooking/", "/currency-converter/", "/image-tools/", "/pdf-tools/", "/qr-tools/"]),
             ("Create & play", ["/music-tools/", "/art-tools/", "/gaming-tools/", "/game-dev-tools/", "/text-tools/", "/calculators/"]),
             ("Look up", ["/time-difference/", "/timezone-converters/", "/monitor-sizes/", "/us-tax-reference/", "/distance-between-cities/", "/reference/"])]
     nm = {c[2]: (c[0], c[1]) for c in CARDS}
-    g = "".join("<div><h3>%s</h3>%s</div>" % (t, "".join('<a href="%s%s">%s %s</a>' % (PREFIX, p, nm[p][0], esc(nm[p][1])) for p in ps if p in nm)) for t, ps in cols)
+    g = "".join("<div><h3>%s</h3>%s</div>" % (t, "".join('<a href="%s%s">%s</a>' % (PREFIX, p, esc(nm[p][1])) for p in ps if p in nm)) for t, ps in cols)
     g += '<div><h3>%s</h3><a href="%s/all-tools/">All tools</a><a href="%s/methodology/">Methodology</a><a href="%s/about/">About</a><a href="%s/privacy/">Privacy</a><a href="%s/sitemap.xml">Sitemap</a></div>' % (esc(SITE), PREFIX, PREFIX, PREFIX, PREFIX, PREFIX)
-    return '<footer class="ft"><div class="ftw"><div class="ftg">%s</div><div class="ftb">© %s %s · Free tools that run in your browser. Results are for general information; verify anything critical.<br>📴 Works offline once you have opened a tool · On iPhone: Share → Add to Home Screen · <button id="installbtn" type="button" hidden>📲 Install app</button></div></div></footer>' % (g, datetime.date.today().year, esc(SITE))
+    return '<footer class="ft"><div class="ftw"><div class="ftg">%s</div><div class="ftb">© %s %s · Free tools that run in your browser. Results are for general information; verify anything critical.<br>Works offline once you have opened a tool · On iPhone: Share → Add to Home Screen · <button id="installbtn" type="button" hidden>📲 Install app</button></div></div></footer>' % (g, datetime.date.today().year, esc(SITE))
 FOOTER = _footer()
 OGIMG = BASE + "/assets/og.png"
 FAMILY_SUFFIX = {}
@@ -166,7 +196,7 @@ def polish_file(fp):
     _jk = joke_for(path, "home" if path == "/" else "404" if path == "/404.html" else "tool") if (tool or path in ("/", "/404.html")) and not path.startswith("/search") and not _lm else ""
     if _jk:
         _bx = skelby_box(_jk)
-        if path == "/": h = h.replace('<section class="hero">', _bx + '<section class="hero">', 1) if False else h.replace("</section>", "</section>" + _bx, 1)
+        if path == "/": pass
         elif path == "/404.html": h = h.replace("</h1>", "</h1>" + _bx, 1)
         else:
             _m2 = _r.search(r"</h1>(<p>.*?</p>)?", h, _r.S)
@@ -213,9 +243,9 @@ for _p in _pop_c:
 _home_title = "%s – Free Online Tools: Converters, Calculators, PDF, Image & More" % SITE
 _home_desc = "Free online tools that run in your browser: unit and currency converters, calculators, PDF and image tools, QR codes, music, game dev and more. No sign-up."
 _n = len(urls)
-_hero = ('<section class="hero"><h1>Free online tools that just work</h1><p class="lead">Convert, calculate, create and check, right in your browser. No sign-up, nothing to install, nothing uploaded.</p>'
+_hero = ('<section class="hero"><div class="herotx"><h1>Free online tools that just work</h1><p class="lead">Convert, calculate, create and check, right in your browser. No sign-up, nothing to install, nothing uploaded.</p>'
          '<form class="sf big" role="search" action="%s/search/" method="get"><input type="search" name="q" placeholder="Search, e.g. “cups to grams”" aria-label="Search all tools" autocomplete="off"><button type="submit">Search</button></form>'
-         '<ul class="chips"><li>✓ 100%% free</li><li>✓ No sign-up</li><li>✓ Runs in your browser</li><li>✓ %s+ pages and growing</li></ul></section>') % (PREFIX, format(_n // 100 * 100, ","))
+         '<ul class="chips"><li>100%% free</li><li>No sign-up</li><li>Runs in your browser</li><li>%s+ pages</li></ul></div>%s</section>') % (PREFIX, format(_n // 100 * 100, ","), ('<div class="heroart">%s%s</div>' % ((('<p class="bub">%s</p>' % esc(joke_for("/", "home"))) if joke_for("/", "home") else ""), BIGMASCOT)))
 _home = (_hero + '<section class="recent" id="recent" hidden><h2>Pick up where you left off</h2><div class="links"></div></section>' +
          "<h2>Browse by category</h2><div class='cards'>%s</div>" % "".join(_card(c) for c in CARDS) +
          "<h2>Popular right now</h2><div class='links'>%s</div>" % "".join('<a href="%s%s">%s</a>' % (PREFIX, p, esc(n)) for n, p in _pop) +

@@ -1,6 +1,6 @@
 {
-  "site_name": "SkeleUtils",
-  "domain": "https://skeleutils.github.io",
+  "site_name": "BareBoneTools",
+  "domain": "https://SkeleUtils.github.io",
   "contact_email": "SkeleUtils@gmail.com",
   "adsense_client": "",
   "adsense_slot": "",
@@ -23,5 +23,5 @@
       "url": ""
     }
   },
-  "skip_modules": ["unicode", "currency", "sourced"]
+  "skip_modules": ["unicode", "currency", "sourced", "tz"]
 }

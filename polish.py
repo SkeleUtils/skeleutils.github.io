@@ -12,22 +12,28 @@ def _loadj(n):
             d = json.loads(_r.sub(r",(\s*[\]}])", r"\1", txt)); print("WARN", n, "has a JSON syntax problem (", e, ") - trailing commas were ignored. Please fix the file."); return d
         except Exception as e2: raise SystemExit("ERROR: %s is not valid JSON: %s" % (n, e2))
 SC = _loadj("site_content.json"); TD = {k: v for k, v in _loadj("tool_descriptions.json").items() if not k.startswith("_")}
+SEO = SC.get("seo", {})
 TAGLINE = SC.get("tagline", "Skele-Tools, No login, No Paywall.")
 _TD_EXPORT = {}
 def _pick(lst, path, salt=""):
     return lst[int(_hl.md5((path + salt).encode()).hexdigest(), 16) % len(lst)] if lst else ""
-def joke_for(path, kind="tool"):
-    if not SC.get("jokes_enabled", True): return ""
-    if kind == "home": return _pick(SC.get("home_jokes", []), path)
-    if kind == "404": return _pick(SC.get("not_found_jokes", []), path)
-    if path in SC.get("by_path", {}): return _pick(SC["by_path"][path], path)
+def jokes_for(path, kind="tool"):
+    if not SC.get("jokes_enabled", True): return []
+    if kind == "home": return list(SC.get("home_jokes", []))
+    if kind == "404": return list(SC.get("not_found_jokes", []))
+    if path in SC.get("by_path", {}): return list(SC["by_path"][path])
     for k, lst in SC.get("by_path_contains", {}).items():
-        if k in path: return _pick(lst, path)
-    if int(_hl.md5((path + "cov").encode()).hexdigest(), 16) % 1000 < SC.get("default_coverage", 0.4) * 1000: return _pick(SC.get("default", []), path, "d")
-    return ""
-def skelby_box(text):
+        if k in path: return list(lst)
+    if int(_hl.md5((path + "cov").encode()).hexdigest(), 16) % 1000 < SC.get("default_coverage", 0.4) * 1000: return list(SC.get("default", []))
+    return []
+def joke_for(path, kind="tool"):
+    l = jokes_for(path, kind); return _pick(l, path) if l else ""
+def _jattr(path, kind):
+    l = jokes_for(path, kind)
+    return (' data-j="%s"' % esc(json.dumps(l, ensure_ascii=False))) if len(l) > 1 else ""
+def skelby_box(text, attr=""):
     if not text: return ""
-    return '<aside class="skelby" aria-label="%s"><div class="skt">%s</div><div class="skb">%s<p class="bub">%s</p></div></aside>' % (esc(SC.get("mascot_name", "Skelby")), esc(SC.get("bubble_title", "Skelby says")), MASCOT, esc(text))
+    return '<aside class="skelby" aria-label="%s"><div class="skt">%s</div><div class="skb">%s<p class="bub"%s>%s</p></div></aside>' % (esc(SC.get("mascot_name", "Skelby")), esc(SC.get("bubble_title", "Skelby says")), MASCOT, attr, esc(text))
 _TABS = [("Converters", "/converters/", ("/converters/", "/cooking/", "/currency-converter/", "/calculators/", "/niche-tools/")), ("Images & video", "/image-tools/", ("/image-tools/", "/editors/", "/art-tools/")), ("PDF", "/pdf-tools/", ("/pdf-tools/",)),
          ("Text & dev", "/text-tools/", ("/text-tools/", "/game-dev-tools/", "/unicode/")), ("Games", "/gaming-tools/", ("/gaming-tools/", "/game-tests/", "/gta-6-tools/")), ("Study", "/study/", ("/study/",)), ("All tools", "/all-tools/", ("/all-tools/",))]
 def tabs_html(path):
@@ -169,13 +175,14 @@ def polish_file(fp):
         ld += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebApplication", "name": h1, "description": d1, "url": url, "applicationCategory": "UtilitiesApplication",
                                                                     "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, ensure_ascii=False) + "</script>"
     if path == "/":
-        ld += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "url": BASE + "/", "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": BASE + "/search/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}) + "</script>"
+        ld += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": SITE, "alternateName": SEO.get("alternate_names") or sorted({x for x in (_r.sub(r"(?<=[a-z])(?=[A-Z])", " ", SITE), _r.sub(r"(?<=[a-z])(?=[A-Z])", "-", SITE)) if x != SITE}), "url": BASE + "/", "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": BASE + "/search/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}) + "</script>" + '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": SITE, "url": BASE + "/", "logo": BASE + "/assets/icon-512.png"}) + "</script>"
     noidx = '<meta name="robots" content="noindex,follow">' if path.startswith("/search") or path == "/404.html" else '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">'
-    head = ('<script>if(/[?&]embed=1/.test(location.search))document.documentElement.className+=" emb"</script><link rel="manifest" href="%s/manifest.webmanifest"><link rel="apple-touch-icon" href="%s/assets/icon-192.png"><link rel="icon" href="%s"><link rel="stylesheet" href="%s/assets/ui.css"><script defer src="%s/assets/ui.js"></script><script defer src="%s/assets/features.js"></script><script defer src="%s/assets/shot.js"></script>%s'
+    head = ('<script>if(/[?&]embed=1/.test(location.search))document.documentElement.className+=" emb"</script><link rel="manifest" href="%s/manifest.webmanifest"><link rel="apple-touch-icon" href="%s/assets/icon-192.png"><link rel="icon" href="%s/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="%s/assets/icon-192.png"><link rel="icon" type="image/svg+xml" href="%s/assets/logo.svg"><meta name="application-name" content="%s"><link rel="stylesheet" href="%s/assets/ui.css"><script defer src="%s/assets/ui.js"></script><script defer src="%s/assets/features.js"></script><script defer src="%s/assets/shot.js"></script>%s'
             '<meta property="og:url" content="%s"><meta property="og:site_name" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
             '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">%s') % (
-            PREFIX, PREFIX, FAV, PREFIX, PREFIX, PREFIX, PREFIX, noidx, esc(url), esc(SITE), OGIMG, esc(t1), esc(d1), OGIMG, ld)
+            PREFIX, PREFIX, PREFIX, PREFIX, PREFIX, esc(SITE), PREFIX, PREFIX, PREFIX, PREFIX, noidx, esc(url), esc(SITE), OGIMG, esc(t1), esc(d1), OGIMG, ld)
     _vf = "".join('<meta name="%s" content="%s">' % (n, esc(cfg[k])) for k, n in (("google_site_verification", "google-site-verification"), ("bing_site_verification", "msvalidate.01")) if cfg.get(k)) if path == "/" else ""
+    if path == "/": _vf += '<meta name="keywords" content="%s">' % esc(", ".join(SEO.get("keywords") or ["free online tools", "unit converter", "currency converter", "calculator", "PDF tools", "merge PDF", "photo editor", "video editor", "QR code generator", "password generator", "time zone converter", "no login", "no paywall", "no watermark"]))
     h = h.replace("</head>", head + _vf + "</head>", 1)
     _lg = _lm.group(1) if _lm else "en"
     h = h.replace('<html lang="en">', '<html lang="%s"%s data-b="%s" data-s="%s">' % (_lg, ' dir="rtl"' if _lg == "ar" else "", PREFIX, esc(SITE)), 1)
@@ -200,7 +207,7 @@ def polish_file(fp):
         h = h.replace("</main>", more + share + "</main>", 1)
     _jk = joke_for(path, "home" if path == "/" else "404" if path == "/404.html" else "tool") if (tool or path in ("/", "/404.html")) and not path.startswith("/search") and not _lm else ""
     if _jk:
-        _bx = skelby_box(_jk)
+        _bx = skelby_box(_jk, _jattr(path, "404" if path == "/404.html" else "tool"))
         if path == "/": pass
         elif path == "/404.html": h = h.replace("</h1>", "</h1>" + _bx, 1)
         else:
@@ -213,10 +220,11 @@ def polish_file(fp):
 
 # ---------------- assets
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-for _f in ("ui.css", "ui.js", "features.js", "shot.js", "html-to-image.js", "LICENSE-html-to-image.txt", "image-editor.js", "video-editor.js", "recorder.js", "image-utils.js", "og.png", "logo.svg", "icon-192.png", "icon-512.png"):
+for _f in ("favicon-48.png", "ui.css", "ui.js", "features.js", "shot.js", "html-to-image.js", "LICENSE-html-to-image.txt", "image-editor.js", "video-editor.js", "recorder.js", "image-utils.js", "og.png", "logo.svg", "icon-192.png", "icon-512.png"):
     _src = os.path.join(ROOT, "static", _f)
     if os.path.exists(_src): shutil.copy(_src, os.path.join(OUT, "assets", _f))
 
+if os.path.exists(os.path.join(ROOT, "static", "favicon.ico")): shutil.copy(os.path.join(ROOT, "static", "favicon.ico"), os.path.join(OUT, "favicon.ico"))
 _PUB = os.path.join(ROOT, "public")
 if os.path.isdir(_PUB):
     for _f in os.listdir(_PUB):
@@ -245,16 +253,23 @@ _pop = []
 for _p in _pop_c:
     if _has(_p):
         _fp = os.path.join(OUT, _p.strip("/"), "index.html"); _hh = open(_fp, encoding="utf-8").read(); _m = _r.search(r"<h1>(.*?)</h1>", _hh); _pop.append((html.unescape(_m.group(1)) if _m else _p, _p))
-_home_title = "%s – Free Online Tools: Converters, Calculators, PDF, Image & More" % SITE
-_home_desc = "Free online tools that run in your browser: unit and currency converters, calculators, PDF and image tools, QR codes, music, game dev and more. No sign-up."
+_home_title = SEO.get("home_title") or ("%s: Free Online Converters, Calculators & PDF Tools" % SITE)
+_home_desc = SEO.get("home_description") or "Free online unit converters, calculators, PDF tools, photo and video editor, QR codes and more. No login, no paywall, no watermark. Runs in your browser."
+_PS = ["/inches-to-centimeters/", "/centimeters-to-inches/", "/pounds-to-kilograms/", "/kilograms-to-pounds/", "/fahrenheit-to-celsius/", "/celsius-to-fahrenheit/", "/miles-to-kilometers/", "/kilometers-to-miles/", "/feet-to-meters/", "/ounces-to-grams/", "/cups-to-milliliters/", "/gallons-to-liters/", "/merge-pdf/", "/split-pdf/", "/compress-pdf/", "/jpg-to-pdf/", "/qr-code-generator/", "/password-generator/", "/word-counter/", "/bmi-calculator/", "/age-calculator/", "/mortgage-calculator/", "/photo-editor/", "/video-editor/", "/time-zone-converter/", "/mouse-sensitivity-converter/", "/json-formatter/", "/unix-timestamp-converter/"]
+_popsearch = []
+for _p in _PS:
+    if _has(_p):
+        _fp = os.path.join(OUT, _p.strip("/"), "index.html"); _hh = open(_fp, encoding="utf-8").read(); _m = _r.search(r"<h1>(.*?)</h1>", _hh); _popsearch.append((html.unescape(_r.sub("<.*?>", "", _m.group(1))) if _m else _p, _p))
 _n = len(urls)
 _hero = ('<section class="hero"><div class="herotx"><h1>Free online tools that just work</h1><p class="lead">Convert, calculate, create and check, right in your browser. No sign-up, nothing to install, nothing uploaded.</p>'
          '<form class="sf big" role="search" action="%s/search/" method="get"><input type="search" name="q" placeholder="Search, e.g. “cups to grams”" aria-label="Search all tools" autocomplete="off"><button type="submit">Search</button></form>'
-         '<ul class="chips"><li>100%% free</li><li>No sign-up</li><li>Runs in your browser</li><li>%s+ pages</li></ul></div>%s</section>') % (PREFIX, format(_n // 100 * 100, ","), ('<div class="heroart">%s%s</div>' % ((('<p class="bub">%s</p>' % esc(joke_for("/", "home"))) if joke_for("/", "home") else ""), BIGMASCOT)))
+         '<ul class="chips"><li>100%% free</li><li>No sign-up</li><li>Runs in your browser</li><li>%s+ pages</li></ul></div>%s</section>') % (PREFIX, format(_n // 100 * 100, ","), ('<div class="heroart">%s%s</div>' % ((('<p class="bub"%s>%s</p>' % (_jattr("/", "home"), esc(joke_for("/", "home")))) if joke_for("/", "home") else ""), BIGMASCOT)))
 _home = (_hero + '<section class="recent" id="recent" hidden><h2>Pick up where you left off</h2><div class="links"></div></section>' +
          "<h2>Browse by category</h2><div class='cards'>%s</div>" % "".join(_card(c) for c in CARDS) +
          "<h2>Popular right now</h2><div class='links'>%s</div>" % "".join('<a href="%s%s">%s</a>' % (PREFIX, p, esc(n)) for n, p in _pop) +
          "<h2>Quick length converter</h2>" + converter_box(CATS["length"][1], 1, 6) + ad() + converter_js(CATS["length"][1], 1, 6) +
+         "<h2>What you can do on %s</h2><p>%s</p>" % (esc(SITE), esc(SEO.get("home_text") or "Convert units (length, weight, temperature, volume, speed), convert currencies, calculate loans, BMI, age and dates, merge, split and compress PDFs, edit photos and videos without a watermark, make QR codes, check your mouse, keyboard and screen, translate time zones, and look up Unicode symbols and study guides for schools around the world. Everything is free, needs no login or paywall, and runs in your browser.")) +
+         "<h2>Popular searches</h2><div class='links'>%s</div>" % "".join('<a href="%s%s">%s</a>' % (PREFIX, p, esc(n)) for n, p in _popsearch) +
          "<h2>Why people use %s</h2><ul><li><b>Private by design:</b> tools run in your browser, so your files and text are not uploaded.</li><li><b>Fast:</b> results appear as you type.</li><li><b>Honest numbers:</b> standard conversion factors, official sources where we cite them.</li></ul>" % esc(SITE))
 write("/", page(_home_title, _home_desc, "/", _home))
 write("/search/", page("Search %s" % SITE, "Search every tool and reference page.", "/search/",

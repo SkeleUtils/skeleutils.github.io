@@ -4,8 +4,13 @@
 import re as _r, glob as _glob, hashlib as _hl
 SITE = cfg["site_name"]
 def _loadj(n):
-    try: return json.load(open(os.path.join(ROOT, n), encoding="utf-8"))
+    try: txt = open(os.path.join(ROOT, n), encoding="utf-8").read()
     except Exception as e: print("WARN could not read", n, e); return {}
+    try: return json.loads(txt)
+    except Exception as e:
+        try:
+            d = json.loads(_r.sub(r",(\s*[\]}])", r"\1", txt)); print("WARN", n, "has a JSON syntax problem (", e, ") - trailing commas were ignored. Please fix the file."); return d
+        except Exception as e2: raise SystemExit("ERROR: %s is not valid JSON: %s" % (n, e2))
 SC = _loadj("site_content.json"); TD = {k: v for k, v in _loadj("tool_descriptions.json").items() if not k.startswith("_")}
 TAGLINE = SC.get("tagline", "Skele-Tools, No login, No Paywall.")
 _TD_EXPORT = {}
@@ -46,20 +51,20 @@ LOGO = '<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="
 LOGO = '<svg viewBox="0 0 64 64" aria-hidden="true">' + LOGO + '</svg>'
 MASCOT = '<svg viewBox="0 0 64 64" width="58" height="58" role="img" aria-label="Skelby the skeleton mascot" style="flex:none"><g transform="translate(0 4) scale(1)"><g transform="translate(0 6)"><path d="M32 4C18 4 9 14 9 27c0 8 4 13 9 16v7c0 2 1 4 3 4h22c2 0 3-2 3-4v-7c5-3 9-8 9-16C55 14 46 4 32 4z" fill="#f3efe4" stroke="#1f2430" stroke-width="3" stroke-linejoin="round"/><ellipse cx="22" cy="27" rx="7" ry="8" fill="#1f2430"/><ellipse cx="42" cy="27" rx="7" ry="8" fill="#1f2430"/><circle cx="24" cy="25" r="2" fill="#f3efe4"/><circle cx="44" cy="25" r="2" fill="#f3efe4"/><path d="M32 33l-3.5 7h7z" fill="#1f2430"/><path d="M22 50v-6M28 50v-6M34 50v-6M40 50v-6" stroke="#1f2430" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><path d="M13 22C13 10 23 4 32 4s19 6 19 18z" fill="#e8741a" stroke="#8a3a02" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="22" width="44" height="5" rx="2.5" fill="#cc6410" stroke="#8a3a02" stroke-width="2"/><rect x="29" y="6" width="6" height="10" rx="1.5" fill="#f5a35a"/></g></svg>'
 FAV = 'data:image/svg+xml,' + '%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22fv%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%234a627c%22/%3E%3Cstop offset=%221%22 stop-color=%22%232a3b4d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22url%28%23fv%29%22/%3E%3Cg transform=%22translate%286.4 12%29 scale%28.8%29%22%3E%3Cpath d=%22M32 4C18 4 9 14 9 27c0 8 4 13 9 16v7c0 2 1 4 3 4h22c2 0 3-2 3-4v-7c5-3 9-8 9-16C55 14 46 4 32 4z%22 fill=%22%23f3efe4%22 stroke=%22%231f2430%22 stroke-width=%223%22 stroke-linejoin=%22round%22/%3E%3Cellipse cx=%2222%22 cy=%2227%22 rx=%227%22 ry=%228%22 fill=%22%231f2430%22/%3E%3Cellipse cx=%2242%22 cy=%2227%22 rx=%227%22 ry=%228%22 fill=%22%231f2430%22/%3E%3Ccircle cx=%2224%22 cy=%2225%22 r=%222%22 fill=%22%23f3efe4%22/%3E%3Ccircle cx=%2244%22 cy=%2225%22 r=%222%22 fill=%22%23f3efe4%22/%3E%3Cpath d=%22M32 33l-3.5 7h7z%22 fill=%22%231f2430%22/%3E%3Cpath d=%22M22 50v-6M28 50v-6M34 50v-6M40 50v-6%22 stroke=%22%231f2430%22 stroke-width=%222.5%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cpath d=%22M15 24C15 12 24 6 32 6s17 6 17 18z%22 fill=%22%23e8741a%22 stroke=%22%238a3a02%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Crect x=%2210%22 y=%2222%22 width=%2244%22 height=%225%22 rx=%222.5%22 fill=%22%23cc6410%22 stroke=%22%238a3a02%22 stroke-width=%222%22/%3E%3Crect x=%2229%22 y=%226%22 width=%226%22 height=%2210%22 rx=%221.5%22 fill=%22%23f5a35a%22/%3E%3C/svg%3E'
-def _skel_inner(hat=True, tilt=-7):
+def _skel_inner(hat=True, tilt=-4):
     o = "#1f2430"
     g = ('<g stroke-linejoin="round" stroke-linecap="round"><path d="M50 14C29 14 15 29 15 47c0 11 5 19 13 24v9c0 6 5 9 10 9h24c5 0 10-3 10-9v-9c8-5 13-13 13-24C85 29 71 14 50 14z" fill="#f3efe4"/>'
          '<path d="M72 71c8-5 13-13 13-24 0-12-6-22-15-28 5 7 8 15 7 24-1 12-6 21-14 26v7h9z" fill="#ddd5bf"/>'
          '<path d="M50 14C29 14 15 29 15 47c0 11 5 19 13 24v9c0 6 5 9 10 9h24c5 0 10-3 10-9v-9c8-5 13-13 13-24C85 29 71 14 50 14z" fill="none" stroke="%s" stroke-width="4"/>'
-         '<ellipse cx="35" cy="50" rx="10.5" ry="11.5" fill="%s"/><ellipse cx="65" cy="50" rx="10.5" ry="11.5" fill="%s"/><circle cx="38" cy="47" r="3.6" fill="#f3efe4"/><circle cx="68" cy="47" r="3.6" fill="#f3efe4"/>'
-         '<path d="M50 62c-3 0-5 3-4 6 1 1 3 1 4-1 1 2 3 2 4 1 1-3-1-6-4-6z" fill="%s"/>'
+         '<path d="M18 38c14 8 50 8 64 0v6c-14 8-50 8-64 0z" fill="#cfc6ad"/><ellipse cx="35" cy="53" rx="10.5" ry="11.5" fill="%s"/><ellipse cx="65" cy="53" rx="10.5" ry="11.5" fill="%s"/><circle cx="38" cy="50" r="3.6" fill="#f3efe4"/><circle cx="68" cy="50" r="3.6" fill="#f3efe4"/>'
+         '<path d="M50 64c-3 0-5 3-4 6 1 1 3 1 4-1 1 2 3 2 4 1 1-3-1-6-4-6z" fill="%s"/>'
          '<path d="M33 76h34v7c0 3-2 5-5 5H38c-3 0-5-2-5-5z" fill="#fffdf5" stroke="%s" stroke-width="3.2"/><path d="M41.5 76v12M50 76v12M58.5 76v12" stroke="%s" stroke-width="2.6" fill="none"/>') % ((o,) * 6)
     if not hat: g += '<path d="M63 16l-4 9 6 5-4 8" fill="none" stroke="%s" stroke-width="2.6"/>' % o
     g += '</g>'
     if hat:
-        g += ('<g transform="rotate(%s 50 38) translate(5 4) scale(.9)" stroke-linejoin="round" stroke-linecap="round"><path d="M20 38C20 17 34 8 50 8s30 9 30 30z" fill="#f28a1d" stroke="#6b2d00" stroke-width="4"/>'
-              '<path d="M27 34C27 21 36 14 47 13" fill="none" stroke="#ffc27a" stroke-width="4"/><rect x="44" y="6" width="12" height="26" rx="3" fill="#d9700f" stroke="#6b2d00" stroke-width="3"/>'
-              '<rect x="12" y="36" width="76" height="8" rx="4" fill="#d9700f" stroke="#6b2d00" stroke-width="4"/></g>') % tilt
+        g += ('<g transform="rotate(%s 50 34)" stroke-linejoin="round" stroke-linecap="round"><path d="M19 33C19 12 33 3 50 3s31 9 31 30z" fill="#f28a1d" stroke="#6b2d00" stroke-width="4"/>'
+              '<path d="M26 29C26 17 35 10 46 8" fill="none" stroke="#ffc27a" stroke-width="4"/><rect x="44" y="1" width="12" height="25" rx="3" fill="#d9700f" stroke="#6b2d00" stroke-width="3"/>'
+              '<rect x="13" y="31" width="74" height="8" rx="4" fill="#d9700f" stroke="#6b2d00" stroke-width="4"/></g>') % tilt
     return g
 def _skel_svg(cls="", bg=False, label=""):
     b = ('<defs><linearGradient id="skbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a627c"/><stop offset="1" stop-color="#2a3b4d"/></linearGradient></defs><rect width="100" height="100" rx="18" fill="url(#skbg)"/><g transform="translate(9 11) scale(.82)">') if bg else "<g>"

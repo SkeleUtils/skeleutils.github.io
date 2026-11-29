@@ -187,3 +187,16 @@ button[style*="var(--acc)"],button.go,.btn,.sf button{box-shadow:2px 2px 0 rgba(
 .skb .bub{border:2px solid #7d6f2a;border-radius:6px}.skb .bub:before{border-right-color:#7d6f2a}
 @media(max-width:640px){main.w{padding:6px 14px 20px;box-shadow:none}.card{padding:12px}.tabs a{padding:8px 12px}}
 input[type=color]{padding:3px;width:54px;height:42px;background:#fff;cursor:pointer}input[type=range]{box-shadow:none;border:0}input[type=checkbox],input[type=radio]{box-shadow:none}
+/* v2 fixes */
+.heroart .bub{max-height:none!important;overflow:visible!important}
+@media(prefers-color-scheme:dark){
+.tabs{background:linear-gradient(180deg,#26333f,#1c2630);border-bottom-color:#4d6075}
+.tabs a{background:linear-gradient(180deg,#34465a,#2a3a4b)!important;border-color:#5a7086!important;color:#e3eaf1!important}
+.tabs a:hover{background:#3d5167!important}
+.tabs a.on{background:var(--paper)!important;color:#fff!important;border-top-color:var(--or2)!important}
+.links a{color:var(--acc)}.links a:hover{background:#2a3442}
+.card{background:var(--paper)}
+main.w{box-shadow:6px 6px 0 rgba(0,0,0,.35)}.card,.box,.share,.skelby,.hero{box-shadow-color:rgba(0,0,0,.4)}
+.chips li{color:#c9d4df;border-color:#7d8fa1}.chips li:nth-child(even){color:#ffb36b;border-color:#ffb36b}
+.hero .lead{color:#c9d4df}
+}

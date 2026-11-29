@@ -1,4 +1,4 @@
-/* Service worker: stale-while-revalidate for same-origin GETs, offline fallback to the home page. */
+/* Service worker: network first for same-origin GETs (always fresh when online), cached copy when offline. */
 const V = "uf-__BUILD__", B = "__PREFIX__";
 const CORE = [B + "/", B + "/assets/ui.css", B + "/assets/ui.js", B + "/assets/features.js", B + "/assets/units.json", B + "/search-index.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
@@ -8,11 +8,13 @@ self.addEventListener("fetch", e => {
   if (r.method !== "GET" || u.origin !== self.location.origin || r.headers.has("range") || u.pathname.endsWith("/sw.js")) return;
   const key = u.search.includes("embed=1") ? r : new Request(u.origin + u.pathname);
   e.respondWith(caches.open(V).then(async c => {
-    const hit = await c.match(key);
-    const net = fetch(r).then(res => { if (res && res.ok) c.put(key, res.clone()); return res; }).catch(() => null);
-    if (hit) { e.waitUntil(net); return hit; }
-    const res = await net;
-    if (res) return res;
-    return (await c.match(B + "/")) || new Response("Offline", { status: 503 });
+    try {
+      const res = await fetch(r, { cache: "no-cache" });
+      if (res && res.ok) c.put(key, res.clone());
+      return res;
+    } catch (err) {
+      const hit = await c.match(key);
+      return hit || (await c.match(B + "/")) || new Response("Offline", { status: 503 });
+    }
   }));
 });

@@ -43,4 +43,6 @@ var hh=$$('main h2');if(m&&!m.hasAttribute('data-tool')&&hh.length>=6){var h=$('
 /* ---- back to top ---- */
 var tt=D.createElement('button');tt.className='totop';tt.type='button';tt.setAttribute('aria-label','Back to top');tt.textContent='↑';D.body.appendChild(tt);tt.addEventListener('click',function(){window.scrollTo({top:0})});
 window.addEventListener('scroll',function(){tt.style.display=window.scrollY>700?'block':'none'},{passive:true});
+/* ---- Skelby: pick a random joke on each visit ---- */
+$$('[data-j]').forEach(function(el){try{var a=JSON.parse(el.getAttribute('data-j'));if(a&&a.length>1){var cur=el.textContent,n=a[Math.floor(Math.random()*a.length)];if(a.length>2&&n===cur)n=a[(a.indexOf(n)+1)%a.length];el.textContent=n}}catch(e){}});
 })();

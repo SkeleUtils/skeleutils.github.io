@@ -74,7 +74,7 @@ input[type=color]{flex:0 0 auto;width:100%;max-width:140px;height:44px;padding:3
 .ed input,.ed select,.ed textarea{flex:0 0 auto!important}.ed-row input,.ed-row select{flex:0 1 auto!important}.ed .ed-sl{align-items:stretch}.ed .ed-sl>*{flex:0 0 auto}
 html[dir=rtl] .skip{left:auto;right:-999px}html[dir=rtl] .skip:focus{left:auto;right:8px}
 
-/* ===== BareBoneTools theme: "Crypt Utility" (slate + blue + burnt orange, light gradients) ===== */
+/* ===== SkeleUtils theme: "Crypt Utility" (slate + blue + burnt orange, light gradients) ===== */
 :root{--bg:#fff;--fg:#1f2933;--mut:#4a5663;--acc:#2f6db5;--card:#f4f7fa;--bd:#a9b6c3;--hero1:#e6eef6;--hero2:#eef1f5;--ok:#1d5e33;--slate1:#3d546d;--slate2:#2f4256;--blue1:#4d83bb;--blue2:#3b6ea5;--or1:#cc6410;--or2:#b34d05;--bone:#f3efe4;--shadow:0 1px 2px rgba(31,41,51,.08)}
 @media(prefers-color-scheme:dark){:root{--bg:#161d26;--fg:#e6ebf0;--mut:#a7b3bf;--acc:#7fb1e6;--card:#1d2631;--bd:#3a4a5c;--hero1:#1f2d3d;--hero2:#222b36;--ok:#7fd6a0;--slate1:#2a3a4c;--slate2:#202c3a;--blue1:#3f6c9d;--blue2:#32597f;--shadow:0 1px 2px rgba(0,0,0,.5)}}
 html{background:var(--bg)}

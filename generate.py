@@ -4,7 +4,9 @@ import json, os, shutil, math, datetime, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "dist")
 cfg = json.load(open(os.path.join(ROOT, "config.json")))
-BASE = cfg["domain"].rstrip("/")
+from urllib.parse import urlparse
+_u = urlparse(cfg["domain"].strip().rstrip("/"))
+BASE = "%s://%s%s" % (_u.scheme.lower(), _u.netloc.lower(), _u.path.rstrip("/"))  # host names are case-insensitive; keep canonical URLs lowercase
 # path prefix for links (works on github pages subpaths)
 from urllib.parse import urlparse
 PREFIX = urlparse(BASE).path.rstrip("/")

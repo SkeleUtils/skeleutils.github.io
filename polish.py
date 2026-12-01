@@ -17,14 +17,15 @@ TAGLINE = SC.get("tagline", "Skele-Tools, No login, No Paywall.")
 _TD_EXPORT = {}
 def _pick(lst, path, salt=""):
     return lst[int(_hl.md5((path + salt).encode()).hexdigest(), 16) % len(lst)] if lst else ""
+def _jl(x): return [j for j in (x or []) if isinstance(j, str) and j.strip()]
 def jokes_for(path, kind="tool"):
     if not SC.get("jokes_enabled", True): return []
-    if kind == "home": return list(SC.get("home_jokes", []))
-    if kind == "404": return list(SC.get("not_found_jokes", []))
-    if path in SC.get("by_path", {}): return list(SC["by_path"][path])
+    if kind == "home": return _jl(SC.get("home_jokes"))
+    if kind == "404": return _jl(SC.get("not_found_jokes"))
+    if _jl(SC.get("by_path", {}).get(path)): return _jl(SC["by_path"][path])
     for k, lst in SC.get("by_path_contains", {}).items():
-        if k in path: return list(lst)
-    if int(_hl.md5((path + "cov").encode()).hexdigest(), 16) % 1000 < SC.get("default_coverage", 0.4) * 1000: return list(SC.get("default", []))
+        if k in path and _jl(lst): return _jl(lst)
+    if int(_hl.md5((path + "cov").encode()).hexdigest(), 16) % 1000 < SC.get("default_coverage", 0.4) * 1000: return _jl(SC.get("default"))
     return []
 def joke_for(path, kind="tool"):
     l = jokes_for(path, kind); return _pick(l, path) if l else ""
@@ -110,7 +111,7 @@ def _num(m):
     return "%s×10%s" % (mant.rstrip("0").rstrip("."), str(int(exp)).translate(sup))
 _SMALL = {"to", "per", "of", "and", "in"}
 def _tc(s): return " ".join(w if w in _SMALL or w[:1].isupper() else w[:1].upper() + w[1:] for w in s.split(" "))
-def _is_tool(h): return bool(_r.search(r'data-f|id=.(?:ied|ved|rec|iu)\W|id="sw"|type="file"|<canvas|<textarea|id="go"|id="tp"|id="kb"|id="bt"', h))
+def _is_tool(h): return bool(_r.search(r'data-f|id=.(?:ied|ved|rec|iu|lvl)\W|id="sw"|type="file"|<canvas|<textarea|id="go"|id="tp"|id="kb"|id="bt"', h))
 def _trim(s, n):
     if len(s) <= n: return s
     s = s[:n - 1]; return s[:s.rfind(" ")].rstrip(" ,;:–-") + "…"
@@ -220,7 +221,7 @@ def polish_file(fp):
 
 # ---------------- assets
 os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
-for _f in ("favicon-48.png", "ui.css", "ui.js", "features.js", "shot.js", "html-to-image.js", "LICENSE-html-to-image.txt", "image-editor.js", "video-editor.js", "recorder.js", "image-utils.js", "og.png", "logo.svg", "icon-192.png", "icon-512.png"):
+for _f in ("favicon-48.png", "ui.css", "ui.js", "features.js", "shot.js", "html-to-image.js", "LICENSE-html-to-image.txt", "image-editor.js", "video-editor.js", "recorder.js", "level-editor.js", "image-utils.js", "og.png", "logo.svg", "icon-192.png", "icon-512.png"):
     _src = os.path.join(ROOT, "static", _f)
     if os.path.exists(_src): shutil.copy(_src, os.path.join(OUT, "assets", _f))
 
@@ -260,11 +261,26 @@ _popsearch = []
 for _p in _PS:
     if _has(_p):
         _fp = os.path.join(OUT, _p.strip("/"), "index.html"); _hh = open(_fp, encoding="utf-8").read(); _m = _r.search(r"<h1>(.*?)</h1>", _hh); _popsearch.append((html.unescape(_r.sub("<.*?>", "", _m.group(1))) if _m else _p, _p))
+_FEAT = SC.get("featured") if isinstance(SC.get("featured"), list) and SC.get("featured") else ["/level-editor/", "/photo-editor/", "/video-editor/", "/screen-recorder/", "/merge-pdf/", "/qr-code-generator/", "/meme-maker/", "/password-generator/"]
+_feat = []
+for _p in _FEAT:
+    if isinstance(_p, str) and _has(_p):
+        _hh = open(os.path.join(OUT, _p.strip("/"), "index.html"), encoding="utf-8").read(); _m = _r.search(r"<h1>(.*?)</h1>", _hh); _d = _r.search(r'<meta name="description" content="([^"]*)"', _hh)
+        _feat.append((html.unescape(_r.sub("<.*?>", "", _m.group(1))) if _m else _p, html.unescape(_d.group(1)) if _d else "", _p))
+def _fshort(t, n=110): return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+_feat_html = ""
+if _feat:
+    _sp = _feat[0]
+    _feat_html = ('<section class="feat" aria-label="Start here"><div class="spot" id="spot" data-list=\'%s\'><span class="spot-k">Pick of the day</span><a class="spot-a" href="%s%s"><b>%s</b><small>%s</small><em>Open it →</em></a></div>'
+        '<div class="flag">%s</div><p class="surp"><button type="button" class="ed-btn pri" id="surp" data-list=\'%s\'>🎲 Surprise me</button> <span class="note">Jumps to a random tool.</span></p></section>') % (
+        esc(json.dumps([[a, _fshort(b), PREFIX + c] for a, b, c in _feat])), PREFIX, _sp[2], esc(_sp[0]), esc(_fshort(_sp[1])),
+        "".join('<a class="fc" href="%s%s"><b>%s</b><small>%s</small></a>' % (PREFIX, c, esc(a), esc(_fshort(b, 80))) for a, b, c in _feat[:6]),
+        esc(json.dumps([PREFIX + c for _, _, c in _feat] + [PREFIX + p for _, p in _pop])))
 _n = len(urls)
 _hero = ('<section class="hero"><div class="herotx"><h1>Free online tools that just work</h1><p class="lead">Convert, calculate, create and check, right in your browser. No sign-up, nothing to install, nothing uploaded.</p>'
          '<form class="sf big" role="search" action="%s/search/" method="get"><input type="search" name="q" placeholder="Search, e.g. “cups to grams”" aria-label="Search all tools" autocomplete="off"><button type="submit">Search</button></form>'
          '<ul class="chips"><li>100%% free</li><li>No sign-up</li><li>Runs in your browser</li><li>%s+ pages</li></ul></div>%s</section>') % (PREFIX, format(_n // 100 * 100, ","), ('<div class="heroart">%s%s</div>' % ((('<p class="bub"%s>%s</p>' % (_jattr("/", "home"), esc(joke_for("/", "home")))) if joke_for("/", "home") else ""), BIGMASCOT)))
-_home = (_hero + '<section class="recent" id="recent" hidden><h2>Pick up where you left off</h2><div class="links"></div></section>' +
+_home = (_hero + _feat_html + '<section class="recent" id="recent" hidden><h2>Pick up where you left off</h2><div class="links"></div></section>' +
          "<h2>Browse by category</h2><div class='cards'>%s</div>" % "".join(_card(c) for c in CARDS) +
          "<h2>Popular right now</h2><div class='links'>%s</div>" % "".join('<a href="%s%s">%s</a>' % (PREFIX, p, esc(n)) for n, p in _pop) +
          "<h2>Quick length converter</h2>" + converter_box(CATS["length"][1], 1, 6) + ad() + converter_js(CATS["length"][1], 1, 6) +

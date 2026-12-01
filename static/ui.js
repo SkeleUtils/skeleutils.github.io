@@ -46,3 +46,7 @@ window.addEventListener('scroll',function(){tt.style.display=window.scrollY>700?
 /* ---- Skelby: pick a random joke on each visit ---- */
 $$('[data-j]').forEach(function(el){try{var a=JSON.parse(el.getAttribute('data-j'));if(a&&a.length>1){var cur=el.textContent,n=a[Math.floor(Math.random()*a.length)];if(a.length>2&&n===cur)n=a[(a.indexOf(n)+1)%a.length];el.textContent=n}}catch(e){}});
 })();
+
+/* start here: pick of the day + surprise me */
+(function(){try{var sp=document.getElementById('spot');if(sp){var L=JSON.parse(sp.getAttribute('data-list')||'[]');if(L.length>1){var it=L[Math.floor(Date.now()/864e5)%L.length],a=sp.querySelector('.spot-a');a.setAttribute('href',it[2]);a.querySelector('b').textContent=it[0];a.querySelector('small').textContent=it[1]}}
+var b=document.getElementById('surp');if(b)b.addEventListener('click',function(){var P=JSON.parse(b.getAttribute('data-list')||'[]');if(P.length)location.href=P[Math.floor(Math.random()*P.length)]})}catch(e){}})();

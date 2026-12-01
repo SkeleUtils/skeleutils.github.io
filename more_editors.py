@@ -2,7 +2,7 @@
 ED_LINKS = [("Free Photo Editor (No Watermark)", "/photo-editor/"), ("Add Text to Image", "/add-text-to-image/"), ("Draw on Image", "/draw-on-image/"), ("Blur Image", "/blur-image/"), ("Meme Maker", "/meme-maker/"),
             ("Free Video Editor (No Watermark)", "/video-editor/"), ("Video Trimmer", "/video-trimmer/"), ("Video Speed Changer", "/video-speed-changer/"), ("Mute Video", "/mute-video/"), ("Join Videos", "/join-videos/"),
             ("Screen Recorder", "/screen-recorder/"), ("Webcam Recorder", "/webcam-recorder/"), ("Voice Recorder", "/voice-recorder/"),
-            ("Image Difference Checker", "/image-difference-checker/"), ("Extract Colors from Image", "/extract-colors-from-image/"), ("Remove EXIF Data (Photo Metadata Remover)", "/remove-exif-data/")]
+            ("Image Difference Checker", "/image-difference-checker/"), ("Extract Colors from Image", "/extract-colors-from-image/"), ("Remove EXIF Data (Photo Metadata Remover)", "/remove-exif-data/"), ("Tile Map Level Editor", "/level-editor/")]
 ED_REL = _rel(ED_LINKS[:3] + ED_LINKS[5:7] + ED_LINKS[10:11])
 _PRIV = "<p class='note'>Private by design: your files are processed in this browser tab and are never uploaded. No sign-up, no watermark, no limits.</p>"
 def _scr(f): return "<script src='%s/assets/%s' defer></script>" % (PREFIX, f)
@@ -36,4 +36,30 @@ _ed("/remove-exif-data/", "Remove EXIF Data from Photos – See & Delete Photo M
     [("Does removing EXIF reduce quality?", "The clean copy is re-encoded from the pixels. At high quality the difference is not visible, but file size can change slightly."), ("Is my photo uploaded?", "No. The photo is read and re-saved inside your browser.")])
 dpage("/editors/", "Free Photo Editor, Video Editor & Recorders – No Watermark, No Upload", "Editors & Recorders", "Photo and video editors, screen, webcam and voice recorders, and image utilities that run in your browser with no watermark.",
       "".join("<div class='box'><h2 style='margin-top:0'><a href='%s%s'>%s</a></h2></div>" % (PREFIX, p, esc(t)) for t, p in ED_LINKS) + ad(), rel=ED_REL)
-popular.extend(ED_LINKS[:1] + ED_LINKS[5:6] + ED_LINKS[10:11])
+popular.extend(ED_LINKS[:1] + ED_LINKS[5:6] + ED_LINKS[10:11] + [ED_LINKS[-1]])
+
+_LV_HOW = ("<h2>What it does</h2><ul><li>Paint tile maps with pencil, eraser, fill, rectangle, line, picker and a marquee select (move, copy, cut, paste)</li>"
+ "<li>Unlimited layers with visibility, opacity and a collides flag, plus an object layer for player start, enemies, coins, goal, checkpoints, springs, doors and triggers with custom properties</li>"
+ "<li>32 built-in pixel tiles, or load your own tileset PNG and mark tiles as solid, hazard, one-way, ladder or water</li>"
+ "<li><b>Dungeon mode:</b> switch the map to top-down, seal it with one click (Enclose with walls), or generate a random enclosed dungeon with rooms, corridors, stairs, enemies and coins. The playtest becomes a torchlit dungeon crawl</li>"
+ "<li>Playtest the level instantly: run, jump, climb ladders, swim, stomp enemies, collect coins, reach the goal</li>"
+ "<li>Export a project file, a Tiled map (.tmj) with its tileset PNG, a map image, or a layer as CSV, JavaScript, JSON, Python, GDScript, C#, C or Lua</li>"
+ "<li>Unlimited undo and redo, and your work is autosaved in this browser</li></ul>"
+ "<h2>Shortcuts</h2><table><tr><th>Key</th><th>Action</th></tr>"
+ "<tr><td>B E F R L I M O H</td><td>Pencil, eraser, fill, rectangle, line, picker, select, objects, pan</td></tr>"
+ "<tr><td>Space + drag, middle mouse</td><td>Pan the map</td></tr><tr><td>Mouse wheel, + / -, 0</td><td>Zoom in and out, fit the map</td></tr>"
+ "<tr><td>Right-click</td><td>Pick the tile under the cursor (delete an object with the Objects tool)</td></tr>"
+ "<tr><td>Ctrl+Z, Ctrl+Y</td><td>Undo, redo</td></tr><tr><td>Ctrl+C, X, V, Delete</td><td>Copy, cut, paste as a stamp, clear selection</td></tr>"
+ "<tr><td>[ and ]</td><td>Previous and next layer</td></tr><tr><td>G, C</td><td>Toggle grid, collision overlay</td></tr>"
+ "<tr><td>P</td><td>Playtest (arrows or WASD, Space to jump, R restart, Esc exit)</td></tr></table>"
+ "<p>Tip: drag across several tiles in the tile panel to paint with a multi-tile stamp. With the fill tool, a multi-tile stamp is used as a repeating pattern.</p>")
+_LV_FAQ = [("Is it really free, and does it upload my level?", "It is free with no sign-up. Everything runs in your browser. Your level stays on your device and is autosaved in this browser only."),
+ ("Can I open the map in Tiled, Godot, Unity or Phaser?", "Export the Tiled map (.tmj) and the tileset PNG and keep them in the same folder. Tiled, Phaser, LDtk importers and many engines read this format. You can also export any layer as an array for your own code."),
+ ("What do the tile ids mean?", "0 is empty. 1 is the first tile in the tileset, counted row by row. Tick the option to export 0-based indexes with empty as -1 if your engine expects that, as Godot-style tile maps often do."),
+ ("How do I use my own tileset?", "Open the Tiles panel, enter the tile size in pixels, and choose your image. Tiles must sit on an even grid with no margin or spacing. Then tick solid, hazard, one-way, ladder or water for tiles so the playtest and exports know about them."),
+ ("How do I make an enclosed dungeon level?", "Click New dungeon for a random one, or set Mode to Dungeon and press Enclose with walls to draw a wall border around your map. Use floor, wall, torch and stairs tiles from the tile panel, then press Playtest."),
+ ("Does it work on a phone or tablet?", "Yes. Touch drawing works and two fingers pan and zoom. A bigger screen is much more comfortable for editing."),
+ ("Will I lose my work if I close the tab?", "The editor autosaves to your browser. Clearing site data removes it, so use Export, then Project (.json) to keep a copy.")]
+_ed("/level-editor/", "Free Online Tile Map & Dungeon Level Editor – 2D Game Level Maker", "Tile Map Level Editor",
+    "Design 2D game levels in your browser. Paint tiles on layers, place enemies and coins, playtest instantly, and export to Tiled, JSON, CSV or code. No sign-up and nothing is uploaded.",
+    "lvl", "level-editor.js", "level", _LV_HOW, _LV_FAQ)

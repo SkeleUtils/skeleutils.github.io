@@ -1,0 +1,117 @@
+# Godot and Unity tutorial series. Loaded by generate.py after more_gamedev.py.
+# Content lives in tut_godot.py and tut_unity.py (loaded below); this file renders pages, hubs and the Unity vs Godot guide.
+import re as _tre
+GODOT_T = []; UNITY_T = []
+TUT_NOTE = {"godot": "Written for <b>Godot 4</b> (GDScript). Engine details change between releases, so keep the <a href='https://docs.godotengine.org/' rel='noopener nofollow'>official docs</a> open for the exact version you use.",
+            "unity": "Written for <b>Unity 6</b> (6000.x, C#) with the Input System package. Menu names move between versions, so keep the <a href='https://docs.unity3d.com/' rel='noopener nofollow'>official manual</a> open for the exact version you use."}
+ENG = {"godot": ("Godot", "/godot-tutorials/", GODOT_T), "unity": ("Unity", "/unity-tutorials/", UNITY_T)}
+TRACKS = ["Start here", "Build a 2D platformer", "Core systems", "3D", "Polish and ship", "Your level editor in the engine"]
+
+def _inl(s):
+    s = esc(s)
+    s = _tre.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = _tre.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
+    s = _tre.sub(r"\[([^\]]+)\]\((/[^)\s]*)\)", lambda m: '<a href="%s%s">%s</a>' % (PREFIX, m.group(2), m.group(1)), s)
+    s = _tre.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2" rel="noopener nofollow">\1</a>', s)
+    return s
+def md(t):
+    out = []
+    for blk in _tre.split(r"\n\s*\n", t.strip()):
+        ls = [l for l in blk.split("\n") if l.strip()]
+        if ls and all(l.lstrip().startswith("- ") for l in ls): out.append("<ul>%s</ul>" % "".join("<li>%s</li>" % _inl(l.lstrip()[2:]) for l in ls))
+        elif ls and all(_tre.match(r"\d+\. ", l.lstrip()) for l in ls): out.append("<ol>%s</ol>" % "".join("<li>%s</li>" % _inl(_tre.sub(r"^\d+\. ", "", l.lstrip())) for l in ls))
+        elif ls and ls[0].startswith("> "): out.append("<p class='tip'>%s</p>" % _inl(" ".join(l[2:] if l.startswith("> ") else l for l in ls)))
+        else: out.append("<p>%s</p>" % _inl(" ".join(ls)))
+    return "".join(out)
+def code(c, lang="", name=""):
+    return ("<div class='code'><div class='code-h'><span>%s</span><button type='button' class='cp' data-cp>Copy</button></div><pre><code>%s</code></pre></div>"
+            % (esc(name or lang), esc(c.strip("\n"))))
+
+def _T(eng, slug, title, track, level, mins, summary, learn, steps, fix=None, faq=None, done=None):
+    lst = ENG[eng][2]
+    lst.append(dict(eng=eng, slug=slug, title=title, track=track, level=level, mins=mins, summary=summary, learn=learn, steps=steps, fix=fix or [], faq=faq or [], done=done or ""))
+def G(*a, **k): _T("godot", *a, **k)
+def U(*a, **k): _T("unity", *a, **k)
+
+for _tf in ("tut_godot.py", "tut_unity.py"):
+    if os.path.exists(os.path.join(ROOT, _tf)): exec(compile(open(os.path.join(ROOT, _tf), encoding="utf-8").read(), _tf, "exec"), globals())
+
+def tpath(t): return "%s%s/" % (ENG[t["eng"]][1], t["slug"])
+TUT_LINKS_G = [(t["title"], tpath(t)) for t in GODOT_T]; TUT_LINKS_U = [(t["title"], tpath(t)) for t in UNITY_T]
+GODOT_LINKS = TUT_LINKS_G; UNITY_LINKS = TUT_LINKS_U
+def _lvl(l): return {"Beginner": "🟢 Beginner", "Intermediate": "🟡 Intermediate", "Advanced": "🔴 Advanced"}.get(l, l)
+def _card(t):
+    return "<a class='tcard' href='%s%s'><b>%s</b><small>%s</small><span>%s · %s min</span></a>" % (PREFIX, tpath(t), esc(t["title"]), esc(t["summary"]), _lvl(t["level"]), t["mins"])
+
+def _page(t, i):
+    en, hub, lst = ENG[t["eng"]]; prv = lst[i - 1] if i > 0 else None; nxt = lst[i + 1] if i + 1 < len(lst) else None
+    h = "<p class='tmeta'>%s · about %d min · %s</p>" % (_lvl(t["level"]), t["mins"], "Godot 4 · GDScript" if t["eng"] == "godot" else "Unity 6 · C#")
+    h += "<p class='note'>%s</p>" % TUT_NOTE[t["eng"]]
+    if t["learn"]: h += "<div class='box learn'><b>What you will learn</b><ul>%s</ul></div>" % "".join("<li>%s</li>" % _inl(x) for x in t["learn"])
+    h += ad()
+    for n, st in enumerate(t["steps"], 1):
+        h += "<h2>%d. %s</h2>" % (n, esc(st[0])) + md(st[1])
+        if len(st) > 2 and st[2]: h += code(st[2], st[3] if len(st) > 3 and st[3] else ("GDScript" if t["eng"] == "godot" else "C#"))
+        if len(st) > 4 and st[4]: h += md(st[4])
+    if t["done"]: h += "<h2>You now have</h2>" + md(t["done"])
+    if t["fix"]: h += "<h2>Common problems</h2>" + "".join("<h3>%s</h3>%s" % (esc(q), md(a)) for q, a in t["fix"])
+    nav = "<nav class='tnav'>%s%s</nav>" % (("<a class='prev' href='%s%s'><small>Previous</small><b>%s</b></a>" % (PREFIX, tpath(prv), esc(prv["title"]))) if prv else "<span></span>",
+                                         ("<a class='next' href='%s%s'><small>Next</small><b>%s</b></a>" % (PREFIX, tpath(nxt), esc(nxt["title"]))) if nxt else "")
+    h += nav
+    ser = "<h2>All %s tutorials</h2><ol class='tseries'>%s</ol>" % (en, "".join("<li%s><a href='%s%s'>%s</a></li>" % (" class='on'" if x is t else "", PREFIX, tpath(x), esc(x["title"])) for x in lst))
+    ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": t["title"], "description": t["summary"], "proficiencyLevel": t["level"],
+        "about": en, "inLanguage": "en", "isPartOf": {"@type": "CreativeWorkSeries", "name": "%s tutorials" % en}}) + "</script>"
+    faq = t["faq"] or [("Which %s version is this for?" % en, ("Godot 4.x. Most of it also works across 4.x releases." if t["eng"] == "godot" else "Unity 6 (6000.x). Most of it works in Unity 2022 LTS too, with small API name differences noted in the text."))]
+    rel = "".join("<a href='%s%s'>%s</a>" % (PREFIX, tpath(x), esc(x["title"])) for x in lst if x is not t and x["track"] == t["track"])[:4000]
+    relh = ("<h2>More in this track</h2><div class='links'>%s</div>" % rel) if rel else ""
+    tool_shell(tpath(t), "%s – %s Tutorial" % (t["title"], en), t["title"], t["summary"], h + ser + relh, "", faq=faq, rel="", head=ld)
+
+for _eng in ("godot", "unity"):
+    for _i, _t in enumerate(ENG[_eng][2]): _page(_t, _i)
+
+def _hub(eng):
+    en, hub, lst = ENG[eng]; other = ENG["unity" if eng == "godot" else "godot"]
+    h = "<p class='note'>%s</p>" % TUT_NOTE[eng] + "<p><b>%d free tutorials</b>, written as projects you build step by step. Every tutorial has copy-paste code, an explanation of why it works, and a list of the mistakes people hit most. No sign-up.</p>" % len(lst)
+    h += "<p><a href='%s/game-tutorials/'>← All game dev tutorials</a> · <a href='%s%s'>%s tutorials</a> · <a href='%s/unity-vs-godot/'>Unity or Godot?</a> · <a href='%s/level-editor/'>Free level editor</a></p>" % (PREFIX, PREFIX, other[1], other[0], PREFIX, PREFIX)
+    if lst: h += "<h2>Start with this one</h2><div class='tcards'>%s</div>" % _card(lst[0])
+    for tr in TRACKS:
+        items = [t for t in lst if t["track"] == tr]
+        if items: h += "<h2>%s</h2><div class='tcards'>%s</div>" % (esc(tr), "".join(_card(t) for t in items))
+    h += ad() + "<h2>Quick references</h2><div class='links'><a href='%s/unity-to-godot-cheat-sheet/'>Unity → Godot cheat sheet</a><a href='%s/godot-node-callbacks/'>Godot node callbacks</a><a href='%s/unity-lifecycle-order/'>Unity lifecycle order</a><a href='%s/game-dev-tools/'>Game dev calculators</a></div>" % (PREFIX, PREFIX, PREFIX, PREFIX)
+    dpage(hub, "%s Tutorials for Beginners – Free Step-by-Step %s Guides" % (en, en), "%s Tutorials" % en,
+          "Free step-by-step %s tutorials: first project, 2D platformer, UI, saving, 3D, audio and exporting. Copy-paste code and fixes for common errors." % en, h,
+          faq=[("Are these %s tutorials free?" % en, "Yes. Everything is free to read with no account."), ("Do I need programming experience?", "No. The beginner track starts from installing the engine and explains each line of code."), ("Which version do the tutorials use?", _tre.sub("<[^>]+>", "", TUT_NOTE[eng]))])
+_hub("godot"); _hub("unity")
+
+# ---------------- Unity or Godot
+_cmp = [("Cost and licence", "Free and open source (MIT licence). No fees, no revenue limits, you own everything.", "Free Unity Personal plan below a revenue/funding threshold, paid plans above it. Not open source. Check <a href='https://unity.com/pricing' rel='noopener nofollow'>unity.com</a> for current terms."),
+        ("Languages", "GDScript (Python-like, built into the editor). C# is supported with the .NET build. C++ via GDExtension.", "C#. Also visual scripting packages."),
+        ("Download size / startup", "Editor is a small single executable, opens in seconds.", "Hub plus a large editor install; projects take longer to open and compile."),
+        ("2D games", "Dedicated 2D engine with real pixels, nodes and TileMapLayer. Very strong for 2D.", "2D works well (Tilemap, 2D physics, URP 2D lights) on top of a 3D engine."),
+        ("3D games", "Good and improving, fewer high-end features and a smaller 3D ecosystem.", "Mature 3D pipelines (URP, HDRP), huge asset ecosystem, Shader Graph, many AAA-style tools."),
+        ("Asset store and plugins", "Smaller library, growing community add-ons.", "The biggest game-dev asset store and the most third-party plugins."),
+        ("Mobile and console", "Android and iOS export. Console export needs third-party porting services.", "Very wide platform support and well-trodden console and mobile paths."),
+        ("Web export", "Web export for GDScript projects. The C# version has had limits on web, so check the docs.", "WebGL export is supported; builds can be large."),
+        ("Learning curve", "Small node and scene model, easy to hold in your head, fast iteration.", "More concepts (GameObjects, components, packages, render pipelines) but the most tutorials and answers online."),
+        ("Jobs and teams", "Fewer job listings, popular with indies and jam developers.", "Most common engine in game job listings, mobile studios and indie teams.")]
+_ch = "<p>Short answer: <b>choose Godot</b> if you want a fast, free, lightweight engine for 2D or small 3D games and like a simple node-and-scene model. <b>Choose Unity</b> if you want the largest asset store, the most learning material and job market, mobile and console reach, or a mature 3D pipeline. Both ship real commercial games, and the skills (scenes, physics, input, state machines) transfer between them.</p>"
+_ch += "<h2>Side by side</h2>" + tbl(["", "Godot 4", "Unity 6"], [(("<b>%s</b>" % a), b, c) for a, b, c in _cmp])
+_ch += "<h2>Pick by what you are making</h2><ul><li><b>Pixel-art or 2D platformer, jam game, puzzle game:</b> Godot is usually the quickest path.</li><li><b>Mobile game with ads and in-app purchases, or a team project:</b> Unity has the most mature tooling and plugins.</li><li><b>Stylised or realistic 3D:</b> Unity has the deeper ecosystem; Godot is fine for stylised and small 3D.</li><li><b>You want a job in games:</b> learn Unity or Unreal, and use Godot to learn fundamentals fast.</li><li><b>You hate big installs and long import times:</b> Godot.</li></ul>"
+_ch += "<h2>Already know one?</h2><p>The concepts map almost one to one. Use the <a href='%s/unity-to-godot-cheat-sheet/'>Unity to Godot cheat sheet</a> to translate, and follow the same project in both: the <a href='%s/godot-tutorials/'>Godot tutorials</a> and <a href='%s/unity-tutorials/'>Unity tutorials</a> build the same platformer step by step so you can compare them directly.</p>" % (PREFIX, PREFIX, PREFIX)
+_ch += "<p class='note'>Licensing, pricing and platform support change. This page gives the general picture; confirm details on the official sites before you commit to a commercial project.</p>"
+dpage("/unity-vs-godot/", "Unity or Godot? Honest Comparison for Beginners (2026)", "Unity or Godot?", "Which engine should you learn first? A plain comparison of cost, languages, 2D and 3D, platforms and learning curve.", _ch + ad(),
+      faq=[("Is Godot better than Unity?", "Neither is better for everything. Godot is lighter, free and excellent for 2D. Unity has the biggest ecosystem and job market, and a mature 3D pipeline."),
+           ("Is Godot easier than Unity for beginners?", "Many beginners find Godot's node and scene system and GDScript quicker to learn, while Unity has far more tutorials and answers online."),
+           ("Can I switch from Unity to Godot later?", "Yes. Concepts transfer, and the Unity to Godot cheat sheet on this site maps the terms."),
+           ("Is Unity still free?", "Unity has a free Personal plan below a revenue and funding threshold. Check unity.com for the current terms.")])
+
+# ---------------- top hub
+_gp = ""
+for eng in ("godot", "unity"):
+    en, hub, lst = ENG[eng]
+    first = [t for t in lst if t["level"] == "Beginner"][:10]
+    _gp += "<h2>%s learning path</h2><ol class='tseries big'>%s</ol><p><a href='%s%s'>See all %d %s tutorials →</a></p>" % (en, "".join("<li><a href='%s%s'><b>%s</b><small>%s</small></a></li>" % (PREFIX, tpath(t), esc(t["title"]), esc(t["summary"])) for t in first), PREFIX, hub, len(lst), en)
+_gp = "<div class='tcards'><a class='tcard pick' href='%s/godot-tutorials/'><b>Godot tutorials</b><small>Free, light and fast. GDScript, nodes and scenes.</small><span>%d tutorials</span></a><a class='tcard pick' href='%s/unity-tutorials/'><b>Unity tutorials</b><small>The big ecosystem. C#, components and prefabs.</small><span>%d tutorials</span></a><a class='tcard pick' href='%s/unity-vs-godot/'><b>Unity or Godot?</b><small>Not sure which to learn? Start here.</small><span>Comparison</span></a></div>" % (PREFIX, len(GODOT_T), PREFIX, len(UNITY_T), PREFIX) + _gp
+_gp += "<h2>Tools that go with the tutorials</h2><div class='links'><a href='%s/level-editor/'>Tile map &amp; dungeon level editor</a><a href='%s/unity-to-godot-cheat-sheet/'>Unity to Godot cheat sheet</a><a href='%s/game-dev-tools/'>Game dev calculators</a><a href='%s/jump-physics-calculator/'>Jump physics calculator</a><a href='%s/tilemap-size-calculator/'>Tilemap size calculator</a><a href='%s/godot-unity-color-converter/'>Godot/Unity color converter</a></div>" % ((PREFIX,) * 6)
+dpage("/game-tutorials/", "Game Dev Tutorials – Free Godot & Unity Courses for Beginners", "Game Dev Tutorials", "Learn to make games with free step-by-step Godot and Unity tutorials: first project, platformer, UI, saving, 3D and publishing.", _gp + ad(),
+      faq=[("Where should a beginner start?", "Pick an engine (the comparison page helps) and follow its Start here track in order. Each tutorial builds on the last."), ("Do I need to pay for anything?", "No. The tutorials and the tools on this site are free, and both engines have free versions.")])

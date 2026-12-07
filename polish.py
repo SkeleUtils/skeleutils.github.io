@@ -36,12 +36,12 @@ def skelby_box(text, attr=""):
     if not text: return ""
     return '<aside class="skelby" aria-label="%s"><div class="skt">%s</div><div class="skb">%s<p class="bub"%s>%s</p></div></aside>' % (esc(SC.get("mascot_name", "Skelby")), esc(SC.get("bubble_title", "Skelby says")), MASCOT, attr, esc(text))
 _TABS = [("Converters", "/converters/", ("/converters/", "/cooking/", "/currency-converter/", "/calculators/", "/niche-tools/")), ("Images & video", "/image-tools/", ("/image-tools/", "/editors/", "/art-tools/")), ("PDF", "/pdf-tools/", ("/pdf-tools/",)),
-         ("Text & dev", "/text-tools/", ("/text-tools/", "/game-dev-tools/", "/unicode/")), ("Games", "/gaming-tools/", ("/gaming-tools/", "/game-tests/", "/gta-6-tools/")), ("Study", "/study/", ("/study/",)), ("All tools", "/all-tools/", ("/all-tools/",))]
+         ("Game dev", "/game-tutorials/", ("/game-tutorials/", "/godot-tutorials/", "/unity-tutorials/", "/unity-vs-godot/", "/game-dev-tools/", "/level-editor/", "/godot-unity-", "/unity-to-godot")), ("Text & dev", "/text-tools/", ("/text-tools/", "/unicode/")), ("Games", "/gaming-tools/", ("/gaming-tools/", "/game-tests/", "/gta-6-tools/")), ("Study", "/study/", ("/study/",)), ("All tools", "/all-tools/", ("/all-tools/",))]
 def tabs_html(path):
     hub = HUB_OF.get(path, path)
     return '<nav class="tabs" aria-label="Main sections">%s</nav>' % "".join('<a href="%s%s"%s>%s</a>' % (PREFIX, u, ' class="on" aria-current="page"' if (hub in g or any(path.startswith(x) for x in g if x != "/converters/")) else "", esc(n)) for n, u, g in _TABS)
 def _has(p): return os.path.exists(os.path.join(OUT, p.strip("/"), "index.html"))
-CARDS = [("🧰", "Niche tools", "/niche-tools/", "Sourdough, pace, Ohm's law, paint, capo and 30 more calculators"), ("📚", "Study guides", "/study/", "School systems and curricula by country, in many languages"), ("✂️", "Editors & recorders", "/editors/", "Photo & video editor, screen recorder, no watermark"), ("🧪", "Game & hardware tests", "/game-tests/", "Click speed, reaction, typing, dead pixel, keyboard tests"), ("🔣", "Unicode symbols", "/unicode/", "Copy any symbol with HTML, CSS and code values"), ("🎮", "GTA 6 tools", "/gta-6-tools/", "Download time, price in your currency, cost per hour"), ("🔁", "Unit converters", "/converters/", "Length, weight, temperature, volume and 12 more"), ("🍳", "Cooking conversions", "/cooking/", "Cups, tablespoons and grams for 30 ingredients"),
+CARDS = [("🎓", "Game dev tutorials", "/game-tutorials/", "Free step-by-step Godot and Unity courses with code"), ("🧰", "Niche tools", "/niche-tools/", "Sourdough, pace, Ohm's law, paint, capo and 30 more calculators"), ("📚", "Study guides", "/study/", "School systems and curricula by country, in many languages"), ("✂️", "Editors & recorders", "/editors/", "Photo & video editor, screen recorder, no watermark"), ("🧪", "Game & hardware tests", "/game-tests/", "Click speed, reaction, typing, dead pixel, keyboard tests"), ("🔣", "Unicode symbols", "/unicode/", "Copy any symbol with HTML, CSS and code values"), ("🎮", "GTA 6 tools", "/gta-6-tools/", "Download time, price in your currency, cost per hour"), ("🔁", "Unit converters", "/converters/", "Length, weight, temperature, volume and 12 more"), ("🍳", "Cooking conversions", "/cooking/", "Cups, tablespoons and grams for 30 ingredients"),
          ("💱", "Currency converter", "/currency-converter/", "Live rates for 20 major currencies"), ("🖼️", "Image tools", "/image-tools/", "Convert, compress, resize and crop images privately"),
          ("📄", "PDF tools", "/pdf-tools/", "Merge, split, compress and sign PDFs in your browser"), ("▦", "QR code tools", "/qr-tools/", "QR codes for links, Wi-Fi, contacts and more"),
          ("🎮", "Gaming tools", "/gaming-tools/", "Sensitivity converters, FPS and eDPI calculators"), ("🛠️", "Game dev", "/game-dev-tools/", "Godot & Unity guides, DPS, XP and drop-rate calculators"),
@@ -82,7 +82,7 @@ MASCOT = _skel_svg("skm", label="Skelby the skeleton mascot").replace(' xmlns="h
 BIGMASCOT = _skel_svg("skbig", label="Skelby the skeleton mascot").replace(' xmlns="http://www.w3.org/2000/svg"', "")
 FAV = "data:image/svg+xml," + __import__("urllib.parse").parse.quote(_skel_svg(bg=True), safe="/:=' ")
 open(os.path.join(ROOT, "static", "logo.svg"), "w").write(_skel_svg(bg=True))
-_BADGE = {"/niche-tools/": "Σ", "/study/": "ABC", "/editors/": "Ed", "/game-tests/": "ms", "/unicode/": "U+", "/gta-6-tools/": "VI", "/converters/": "⇄", "/cooking/": "tsp", "/currency-converter/": "$€", "/image-tools/": "PNG", "/pdf-tools/": "PDF",
+_BADGE = {"/game-tutorials/": "GD", "/niche-tools/": "Σ", "/study/": "ABC", "/editors/": "Ed", "/game-tests/": "ms", "/unicode/": "U+", "/gta-6-tools/": "VI", "/converters/": "⇄", "/cooking/": "tsp", "/currency-converter/": "$€", "/image-tools/": "PNG", "/pdf-tools/": "PDF",
           "/qr-tools/": "QR", "/gaming-tools/": "GG", "/game-dev-tools/": "{}", "/music-tools/": "♪", "/art-tools/": "Ar", "/text-tools/": "</>", "/calculators/": "123", "/time-difference/": "UTC", "/timezone-converters/": "EST", "/monitor-sizes/": "px",
           "/us-tax-reference/": "Tax", "/distance-between-cities/": "km", "/reference/": "Ref"}
 def _bdg(c):
@@ -95,7 +95,7 @@ HEADER = ('<a class="skip" href="#main">Skip to content</a><header class="hd"><d
     p=PREFIX, logo=LOGO, site=esc(SITE), tag=esc(TAGLINE), mega="".join('<a href="%s%s">%s<span><b>%s</b><small>%s</small></span></a>' % (PREFIX, c[2], _bdg(c), esc(c[1]), esc(c[3])) for c in CARDS))
 def _footer():
     cols = [("Make & convert", ["/converters/", "/cooking/", "/currency-converter/", "/image-tools/", "/pdf-tools/", "/qr-tools/"]),
-            ("Create & play", ["/music-tools/", "/art-tools/", "/gaming-tools/", "/game-dev-tools/", "/text-tools/", "/calculators/"]),
+            ("Create & play", ["/game-tutorials/", "/music-tools/", "/art-tools/", "/gaming-tools/", "/game-dev-tools/", "/text-tools/", "/calculators/"]),
             ("Look up", ["/time-difference/", "/timezone-converters/", "/monitor-sizes/", "/us-tax-reference/", "/distance-between-cities/", "/reference/"])]
     nm = {c[2]: (c[0], c[1]) for c in CARDS}
     g = "".join("<div><h3>%s</h3>%s</div>" % (t, "".join('<a href="%s%s">%s</a>' % (PREFIX, p, esc(nm[p][1])) for p in ps if p in nm)) for t, ps in cols)
@@ -261,7 +261,7 @@ _popsearch = []
 for _p in _PS:
     if _has(_p):
         _fp = os.path.join(OUT, _p.strip("/"), "index.html"); _hh = open(_fp, encoding="utf-8").read(); _m = _r.search(r"<h1>(.*?)</h1>", _hh); _popsearch.append((html.unescape(_r.sub("<.*?>", "", _m.group(1))) if _m else _p, _p))
-_FEAT = SC.get("featured") if isinstance(SC.get("featured"), list) and SC.get("featured") else ["/level-editor/", "/photo-editor/", "/video-editor/", "/screen-recorder/", "/merge-pdf/", "/qr-code-generator/", "/meme-maker/", "/password-generator/"]
+_FEAT = SC.get("featured") if isinstance(SC.get("featured"), list) and SC.get("featured") else ["/level-editor/", "/game-tutorials/", "/photo-editor/", "/video-editor/", "/screen-recorder/", "/merge-pdf/", "/qr-code-generator/", "/meme-maker/", "/password-generator/"]
 _feat = []
 for _p in _FEAT:
     if isinstance(_p, str) and _has(_p):

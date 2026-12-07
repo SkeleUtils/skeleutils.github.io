@@ -50,3 +50,7 @@ $$('[data-j]').forEach(function(el){try{var a=JSON.parse(el.getAttribute('data-j
 /* start here: pick of the day + surprise me */
 (function(){try{var sp=document.getElementById('spot');if(sp){var L=JSON.parse(sp.getAttribute('data-list')||'[]');if(L.length>1){var it=L[Math.floor(Date.now()/864e5)%L.length],a=sp.querySelector('.spot-a');a.setAttribute('href',it[2]);a.querySelector('b').textContent=it[0];a.querySelector('small').textContent=it[1]}}
 var b=document.getElementById('surp');if(b)b.addEventListener('click',function(){var P=JSON.parse(b.getAttribute('data-list')||'[]');if(P.length)location.href=P[Math.floor(Math.random()*P.length)]})}catch(e){}})();
+
+/* copy buttons on code blocks */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-cp]');if(!b)return;var c=b.closest('.code'),t=c&&c.querySelector('code');if(!t)return;var s=t.textContent,done=function(){var o=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=o},1400)};
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(done,function(){});else{var a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(x){}a.remove()}});

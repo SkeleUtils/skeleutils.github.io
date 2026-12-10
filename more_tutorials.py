@@ -5,7 +5,7 @@ GODOT_T = []; UNITY_T = []
 TUT_NOTE = {"godot": "Written for <b>Godot 4</b> (GDScript). Engine details change between releases, so keep the <a href='https://docs.godotengine.org/' rel='noopener nofollow'>official docs</a> open for the exact version you use.",
             "unity": "Written for <b>Unity 6</b> (6000.x, C#) with the Input System package. Menu names move between versions, so keep the <a href='https://docs.unity3d.com/' rel='noopener nofollow'>official manual</a> open for the exact version you use."}
 ENG = {"godot": ("Godot", "/godot-tutorials/", GODOT_T), "unity": ("Unity", "/unity-tutorials/", UNITY_T)}
-TRACKS = ["Start here", "Build a 2D platformer", "Core systems", "3D", "Polish and ship", "Your level editor in the engine"]
+TRACKS = ["Start here", "Build a 2D platformer", "Core systems", "Game mechanics", "3D", "Polish and ship", "Your level editor in the engine"]
 
 def _inl(s):
     s = esc(s)
@@ -33,7 +33,7 @@ def _T(eng, slug, title, track, level, mins, summary, learn, steps, fix=None, fa
 def G(*a, **k): _T("godot", *a, **k)
 def U(*a, **k): _T("unity", *a, **k)
 
-for _tf in ("tut_godot.py", "tut_unity.py"):
+for _tf in ("tut_godot.py", "tut_unity.py", "tut_godot2.py", "tut_unity2.py"):
     if os.path.exists(os.path.join(ROOT, _tf)): exec(compile(open(os.path.join(ROOT, _tf), encoding="utf-8").read(), _tf, "exec"), globals())
 
 def tpath(t): return "%s%s/" % (ENG[t["eng"]][1], t["slug"])
@@ -112,6 +112,23 @@ for eng in ("godot", "unity"):
     first = [t for t in lst if t["level"] == "Beginner"][:10]
     _gp += "<h2>%s learning path</h2><ol class='tseries big'>%s</ol><p><a href='%s%s'>See all %d %s tutorials →</a></p>" % (en, "".join("<li><a href='%s%s'><b>%s</b><small>%s</small></a></li>" % (PREFIX, tpath(t), esc(t["title"]), esc(t["summary"])) for t in first), PREFIX, hub, len(lst), en)
 _gp = "<div class='tcards'><a class='tcard pick' href='%s/godot-tutorials/'><b>Godot tutorials</b><small>Free, light and fast. GDScript, nodes and scenes.</small><span>%d tutorials</span></a><a class='tcard pick' href='%s/unity-tutorials/'><b>Unity tutorials</b><small>The big ecosystem. C#, components and prefabs.</small><span>%d tutorials</span></a><a class='tcard pick' href='%s/unity-vs-godot/'><b>Unity or Godot?</b><small>Not sure which to learn? Start here.</small><span>Comparison</span></a></div>" % (PREFIX, len(GODOT_T), PREFIX, len(UNITY_T), PREFIX) + _gp
+_gp += "<h2>Game mechanics</h2><p>Dialogue, buttons, doors, checkpoints, dash, shooting, inventory and more, each for both engines: <a href='%s/game-mechanics/'>browse the mechanics tutorials →</a></p>" % PREFIX
 _gp += "<h2>Tools that go with the tutorials</h2><div class='links'><a href='%s/level-editor/'>Tile map &amp; dungeon level editor</a><a href='%s/unity-to-godot-cheat-sheet/'>Unity to Godot cheat sheet</a><a href='%s/game-dev-tools/'>Game dev calculators</a><a href='%s/jump-physics-calculator/'>Jump physics calculator</a><a href='%s/tilemap-size-calculator/'>Tilemap size calculator</a><a href='%s/godot-unity-color-converter/'>Godot/Unity color converter</a></div>" % ((PREFIX,) * 6)
 dpage("/game-tutorials/", "Game Dev Tutorials – Free Godot & Unity Courses for Beginners", "Game Dev Tutorials", "Learn to make games with free step-by-step Godot and Unity tutorials: first project, platformer, UI, saving, 3D and publishing.", _gp + ad(),
       faq=[("Where should a beginner start?", "Pick an engine (the comparison page helps) and follow its Start here track in order. Each tutorial builds on the last."), ("Do I need to pay for anything?", "No. The tutorials and the tools on this site are free, and both engines have free versions.")])
+
+# ---------------- mechanics hub: every mechanic that exists in both engines
+_MECH_INFO = {"dialogue-system": "Dialogue system with typewriter text and choices", "ui-buttons-and-settings": "Buttons, hover effects and a settings menu", "doors-keys-and-switches": "Doors, keys and pressure plates", "checkpoints-and-respawn": "Checkpoints, hazards and respawning",
+    "moving-platforms": "Moving platforms the player can ride", "double-jump-dash-wall-jump": "Double jump, dash and wall jump", "shooting-projectiles": "Shooting and projectiles", "timer-and-high-score": "Countdown timer, stopwatch and high score",
+    "top-down-movement-and-aiming": "Top-down movement and mouse aiming", "enemy-chase-ai": "Enemy chase AI and line of sight", "inventory-hotbar-ui": "Inventory hotbar UI", "pickups-and-power-ups": "Pickups and timed power-ups"}
+_gm = {t["slug"]: t for t in GODOT_T if t["track"] == "Game mechanics"}; _um = {t["slug"]: t for t in UNITY_T if t["track"] == "Game mechanics"}
+_mh = "<p>Almost every game is built from the same small set of mechanics. Each one below has a step-by-step tutorial for <b>Godot 4</b> and for <b>Unity 6</b>, so you can pick your engine or compare them side by side.</p><div class='tcards'>"
+for _k in sorted(set(_gm) | set(_um), key=lambda k: list(_MECH_INFO).index(k) if k in _MECH_INFO else 99):
+    _a = _gm.get(_k) or _um.get(_k)
+    _mh += "<div class='tcard'><b>%s</b><small>%s</small><span>%s%s%s</span></div>" % (esc(_MECH_INFO.get(_k, _a["title"])), esc(_a["summary"]),
+        ("<a href='%s%s'>Godot</a>" % (PREFIX, tpath(_gm[_k]))) if _k in _gm else "", " · " if _k in _gm and _k in _um else "", ("<a href='%s%s'>Unity</a>" % (PREFIX, tpath(_um[_k]))) if _k in _um else "")
+_mh += "</div><p>New to an engine? Start with the <a href='%s/game-tutorials/'>beginner learning paths</a> first.</p>" % PREFIX
+if _gm or _um:
+    dpage("/game-mechanics/", "Game Mechanics Tutorials – Dialogue, Buttons, Inventory, Dash and More", "Game Mechanics Tutorials", "Copy-paste tutorials for the mechanics every game needs, written for both Godot 4 and Unity 6.", _mh + ad(),
+          faq=[("Do the mechanics tutorials work for both engines?", "Yes. Every mechanic has a Godot 4 (GDScript) and a Unity 6 (C#) version that do the same thing."), ("What should I learn first?", "Dialogue, buttons and a player controller cover most games. Follow the beginner path first if you have never used the engine.")])
+    CR_extra = ("/game-mechanics/", [("Game tutorials", "/game-tutorials/")])

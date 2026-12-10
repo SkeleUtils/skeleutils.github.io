@@ -368,7 +368,7 @@ for _ck, (_cn, _us) in CATS.items():
     for _i, _j in all_pairs[_ck]: CR.setdefault("/%s-to-%s/" % (sl(_us[_i]), sl(_us[_j])), [("Converters", "/converters/"), (_cn, "/%s/" % _ck)])
     CR.setdefault("/%s/" % _ck, [("Converters", "/converters/")])
 for _p in ("/glossary/", "/http-status-codes/", "/compare/", "/cheat-sheets/", "/monitor-sizes/", "/screen-resolutions/", "/download-time/", "/time-difference/"): CR.setdefault(_p, [("Reference", "/reference/")])
-for _p in ("/godot-tutorials/", "/unity-tutorials/", "/unity-vs-godot/"): CR.setdefault(_p, [("Game tutorials", "/game-tutorials/")])
+for _p in ("/godot-tutorials/", "/unity-tutorials/", "/unity-vs-godot/", "/game-mechanics/"): CR.setdefault(_p, [("Game tutorials", "/game-tutorials/")])
 for _p in ("/game-tutorials/", "/niche-tools/", "/study/", "/game-tests/", "/gta-6-tools/", "/unicode/", "/editors/", "/timezone-converters/", "/music-tools/", "/art-tools/", "/game-dev-tools/", "/us-tax-reference/", "/distance-between-cities/", "/qr-tools/", "/pdf-tools/", "/image-tools/", "/text-tools/", "/calculators/", "/gaming-tools/", "/cooking/", "/currency-converter/", "/reference/", "/converters/"): CR.setdefault(_p, [("All tools", "/all-tools/")])
 _nb = 0
 for _p, _trail in CR.items():

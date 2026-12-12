@@ -1,11 +1,17 @@
 # Godot and Unity tutorial series. Loaded by generate.py after more_gamedev.py.
 # Content lives in tut_godot.py and tut_unity.py (loaded below); this file renders pages, hubs and the Unity vs Godot guide.
 import re as _tre
-GODOT_T = []; UNITY_T = []
+GODOT_T = []; UNITY_T = []; RENPY_T = []; FNF_T = []
 TUT_NOTE = {"godot": "Written for <b>Godot 4</b> (GDScript). Engine details change between releases, so keep the <a href='https://docs.godotengine.org/' rel='noopener nofollow'>official docs</a> open for the exact version you use.",
             "unity": "Written for <b>Unity 6</b> (6000.x, C#) with the Input System package. Menu names move between versions, so keep the <a href='https://docs.unity3d.com/' rel='noopener nofollow'>official manual</a> open for the exact version you use."}
-ENG = {"godot": ("Godot", "/godot-tutorials/", GODOT_T), "unity": ("Unity", "/unity-tutorials/", UNITY_T)}
-TRACKS = ["Start here", "Build a 2D platformer", "Core systems", "Game mechanics", "3D", "Polish and ship", "Your level editor in the engine"]
+ENG = {"godot": ("Godot", "/godot-tutorials/", GODOT_T), "unity": ("Unity", "/unity-tutorials/", UNITY_T), "renpy": ("Ren'Py", "/renpy-tutorials/", RENPY_T), "fnf": ("FNF V-Slice", "/fnf-modding/", FNF_T)}
+TUT_NOTE["fnf"] = "Written for <b>Friday Night Funkin' V-Slice</b> (the 0.3 and later versions, built on Polymod). The game updates often, so keep the <a href='https://funkincrew.github.io/funkin-modding-docs/' rel='noopener nofollow'>official modding docs</a> open and match your <code>api_version</code> to the version you run. This site is not affiliated with the Funkin' Crew."
+
+TUT_NOTE["renpy"] = "Written for <b>Ren'Py 8</b> (Python 3). Ren'Py is free and open source and runs on Windows, Mac, Linux, Android and the web. Keep the <a href='https://www.renpy.org/doc/html/' rel='noopener nofollow'>official documentation</a> open for the exact version you use."
+ENG_LABEL = {"godot": "Godot 4 · GDScript", "unity": "Unity 6 · C#", "renpy": "Ren'Py 8 · Python"}
+ENG_LANG = {"godot": "GDScript", "unity": "C#", "renpy": "Ren'Py"}
+ENG_LABEL["fnf"] = "FNF V-Slice · JSON and HScript"; ENG_LANG["fnf"] = "JSON"
+TRACKS = ["Start here", "Story and characters", "Choices and systems", "Custom content", "Port from Psych Engine", "Scripting", "Build a 2D platformer", "Core systems", "Game mechanics", "Visual novels", "Visual effects and feel", "3D", "Fix and optimise", "Polish and ship", "Your level editor in the engine"]
 
 def _inl(s):
     s = esc(s)
@@ -32,26 +38,29 @@ def _T(eng, slug, title, track, level, mins, summary, learn, steps, fix=None, fa
     lst.append(dict(eng=eng, slug=slug, title=title, track=track, level=level, mins=mins, summary=summary, learn=learn, steps=steps, fix=fix or [], faq=faq or [], done=done or ""))
 def G(*a, **k): _T("godot", *a, **k)
 def U(*a, **k): _T("unity", *a, **k)
+def R(*a, **k): _T("renpy", *a, **k)
+def FN(*a, **k): _T("fnf", *a, **k)
 
-for _tf in ("tut_godot.py", "tut_unity.py", "tut_godot2.py", "tut_unity2.py"):
+for _tf in ("tut_godot.py", "tut_unity.py", "tut_godot2.py", "tut_unity2.py", "tut_renpy.py", "tut_renpy2.py", "tut_renpy3.py", "tut_unity4.py", "tut_godot4.py", "tut_fnf.py", "tut_fnf2.py", "tut_godot3.py", "tut_unity3.py"):
     if os.path.exists(os.path.join(ROOT, _tf)): exec(compile(open(os.path.join(ROOT, _tf), encoding="utf-8").read(), _tf, "exec"), globals())
 
 def tpath(t): return "%s%s/" % (ENG[t["eng"]][1], t["slug"])
 TUT_LINKS_G = [(t["title"], tpath(t)) for t in GODOT_T]; TUT_LINKS_U = [(t["title"], tpath(t)) for t in UNITY_T]
 GODOT_LINKS = TUT_LINKS_G; UNITY_LINKS = TUT_LINKS_U
+RENPY_LINKS = [(t["title"], tpath(t)) for t in RENPY_T]; FNF_LINKS = [(t["title"], tpath(t)) for t in FNF_T]
 def _lvl(l): return {"Beginner": "🟢 Beginner", "Intermediate": "🟡 Intermediate", "Advanced": "🔴 Advanced"}.get(l, l)
 def _card(t):
     return "<a class='tcard' href='%s%s'><b>%s</b><small>%s</small><span>%s · %s min</span></a>" % (PREFIX, tpath(t), esc(t["title"]), esc(t["summary"]), _lvl(t["level"]), t["mins"])
 
 def _page(t, i):
     en, hub, lst = ENG[t["eng"]]; prv = lst[i - 1] if i > 0 else None; nxt = lst[i + 1] if i + 1 < len(lst) else None
-    h = "<p class='tmeta'>%s · about %d min · %s</p>" % (_lvl(t["level"]), t["mins"], "Godot 4 · GDScript" if t["eng"] == "godot" else "Unity 6 · C#")
+    h = "<p class='tmeta'>%s · about %d min · %s</p>" % (_lvl(t["level"]), t["mins"], ENG_LABEL[t["eng"]])
     h += "<p class='note'>%s</p>" % TUT_NOTE[t["eng"]]
     if t["learn"]: h += "<div class='box learn'><b>What you will learn</b><ul>%s</ul></div>" % "".join("<li>%s</li>" % _inl(x) for x in t["learn"])
     h += ad()
     for n, st in enumerate(t["steps"], 1):
         h += "<h2>%d. %s</h2>" % (n, esc(st[0])) + md(st[1])
-        if len(st) > 2 and st[2]: h += code(st[2], st[3] if len(st) > 3 and st[3] else ("GDScript" if t["eng"] == "godot" else "C#"))
+        if len(st) > 2 and st[2]: h += code(st[2], st[3] if len(st) > 3 and st[3] else ENG_LANG[t["eng"]])
         if len(st) > 4 and st[4]: h += md(st[4])
     if t["done"]: h += "<h2>You now have</h2>" + md(t["done"])
     if t["fix"]: h += "<h2>Common problems</h2>" + "".join("<h3>%s</h3>%s" % (esc(q), md(a)) for q, a in t["fix"])
@@ -61,27 +70,32 @@ def _page(t, i):
     ser = "<h2>All %s tutorials</h2><ol class='tseries'>%s</ol>" % (en, "".join("<li%s><a href='%s%s'>%s</a></li>" % (" class='on'" if x is t else "", PREFIX, tpath(x), esc(x["title"])) for x in lst))
     ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": t["title"], "description": t["summary"], "proficiencyLevel": t["level"],
         "about": en, "inLanguage": "en", "isPartOf": {"@type": "CreativeWorkSeries", "name": "%s tutorials" % en}}) + "</script>"
-    faq = t["faq"] or [("Which %s version is this for?" % en, ("Godot 4.x. Most of it also works across 4.x releases." if t["eng"] == "godot" else "Unity 6 (6000.x). Most of it works in Unity 2022 LTS too, with small API name differences noted in the text."))]
+    faq = t["faq"] or [("Which %s version is this for?" % en, {"fnf": "V-Slice (Friday Night Funkin' 0.3 and later). Always match the api_version in your mod to the game version.", "godot": "Godot 4.x. Most of it also works across 4.x releases.", "unity": "Unity 6 (6000.x). Most of it works in Unity 2022 LTS too, with small API name differences noted in the text.", "renpy": "Ren'Py 8.x. Almost everything also works in Ren'Py 7.x."}[t["eng"]])]
     rel = "".join("<a href='%s%s'>%s</a>" % (PREFIX, tpath(x), esc(x["title"])) for x in lst if x is not t and x["track"] == t["track"])[:4000]
     relh = ("<h2>More in this track</h2><div class='links'>%s</div>" % rel) if rel else ""
     tool_shell(tpath(t), "%s – %s Tutorial" % (t["title"], en), t["title"], t["summary"], h + ser + relh, "", faq=faq, rel="", head=ld)
 
-for _eng in ("godot", "unity"):
+for _eng in ("godot", "unity", "renpy", "fnf"):
     for _i, _t in enumerate(ENG[_eng][2]): _page(_t, _i)
 
 def _hub(eng):
-    en, hub, lst = ENG[eng]; other = ENG["unity" if eng == "godot" else "godot"]
+    en, hub, lst = ENG[eng]; other = ENG["unity" if eng == "godot" else "godot"]; isr = eng in ("renpy", "fnf")
     h = "<p class='note'>%s</p>" % TUT_NOTE[eng] + "<p><b>%d free tutorials</b>, written as projects you build step by step. Every tutorial has copy-paste code, an explanation of why it works, and a list of the mistakes people hit most. No sign-up.</p>" % len(lst)
-    h += "<p><a href='%s/game-tutorials/'>← All game dev tutorials</a> · <a href='%s%s'>%s tutorials</a> · <a href='%s/unity-vs-godot/'>Unity or Godot?</a> · <a href='%s/level-editor/'>Free level editor</a></p>" % (PREFIX, PREFIX, other[1], other[0], PREFIX, PREFIX)
+    if eng == "fnf": h += "<p><a href='%s/game-tutorials/'>← All game dev tutorials</a> · <a href='https://funkincrew.github.io/funkin-modding-docs/' rel='noopener nofollow'>Official modding docs</a></p>" % PREFIX
+    elif isr: h += "<p><a href='%s/game-tutorials/'>← All game dev tutorials</a> · <a href='%s/visual-novel-tutorials/'>Visual novel hub</a> · <a href='%s/visual-novel-script-converter/'>Script converter tool</a></p>" % (PREFIX, PREFIX, PREFIX)
+    else: h += "<p><a href='%s/game-tutorials/'>← All game dev tutorials</a> · <a href='%s%s'>%s tutorials</a> · <a href='%s/unity-vs-godot/'>Unity or Godot?</a> · <a href='%s/level-editor/'>Free level editor</a></p>" % (PREFIX, PREFIX, other[1], other[0], PREFIX, PREFIX)
     if lst: h += "<h2>Start with this one</h2><div class='tcards'>%s</div>" % _card(lst[0])
     for tr in TRACKS:
         items = [t for t in lst if t["track"] == tr]
         if items: h += "<h2>%s</h2><div class='tcards'>%s</div>" % (esc(tr), "".join(_card(t) for t in items))
-    h += ad() + "<h2>Quick references</h2><div class='links'><a href='%s/unity-to-godot-cheat-sheet/'>Unity → Godot cheat sheet</a><a href='%s/godot-node-callbacks/'>Godot node callbacks</a><a href='%s/unity-lifecycle-order/'>Unity lifecycle order</a><a href='%s/game-dev-tools/'>Game dev calculators</a></div>" % (PREFIX, PREFIX, PREFIX, PREFIX)
-    dpage(hub, "%s Tutorials for Beginners – Free Step-by-Step %s Guides" % (en, en), "%s Tutorials" % en,
-          "Free step-by-step %s tutorials: first project, 2D platformer, UI, saving, 3D, audio and exporting. Copy-paste code and fixes for common errors." % en, h,
+    if eng == "fnf": h += ad() + "<h2>Related</h2><div class='links'><a href='%s/game-tutorials/'>All game tutorials</a><a href='%s/psych-to-vslice-character-converter/'>Psych to V-Slice character converter</a><a href='%s/json-formatter/'>JSON formatter</a></div>" % (PREFIX, PREFIX, PREFIX)
+    elif isr: h += ad() + "<h2>Related</h2><div class='links'><a href='%s/visual-novel-tutorials/'>Visual novels in Godot and Unity</a><a href='%s/visual-novel-script-converter/'>Visual novel script converter</a><a href='%s/game-tutorials/'>All game tutorials</a></div>" % (PREFIX, PREFIX, PREFIX)
+    else:
+        h += ad() + "<h2>Quick references</h2><div class='links'><a href='%s/unity-to-godot-cheat-sheet/'>Unity → Godot cheat sheet</a><a href='%s/godot-node-callbacks/'>Godot node callbacks</a><a href='%s/unity-lifecycle-order/'>Unity lifecycle order</a><a href='%s/game-dev-tools/'>Game dev calculators</a></div>" % (PREFIX, PREFIX, PREFIX, PREFIX)
+    dpage(hub, ("FNF V-Slice Modding Tutorials – Songs, Characters, Stages and HScript" if eng == "fnf" else "%s Tutorials for Beginners – Free Step-by-Step %s Guides" % (en, en)), ("FNF V-Slice Modding Tutorials" if eng == "fnf" else "%s Tutorials" % en),
+          ("Free step-by-step Friday Night Funkin V-Slice modding tutorials: your first mod, custom songs, characters, stages, note styles, HScript and fixing errors." if eng == "fnf" else "Free step-by-step Ren'Py tutorials: your first visual novel, characters, choices, variables, save screens, music and releasing on PC, Android and web." if isr else "Free step-by-step %s tutorials: first project, 2D platformer, UI, saving, 3D, audio and exporting. Copy-paste code and fixes for common errors." % en), h,
           faq=[("Are these %s tutorials free?" % en, "Yes. Everything is free to read with no account."), ("Do I need programming experience?", "No. The beginner track starts from installing the engine and explains each line of code."), ("Which version do the tutorials use?", _tre.sub("<[^>]+>", "", TUT_NOTE[eng]))])
-_hub("godot"); _hub("unity")
+_hub("godot"); _hub("unity"); _hub("renpy"); _hub("fnf")
 
 # ---------------- Unity or Godot
 _cmp = [("Cost and licence", "Free and open source (MIT licence). No fees, no revenue limits, you own everything.", "Free Unity Personal plan below a revenue/funding threshold, paid plans above it. Not open source. Check <a href='https://unity.com/pricing' rel='noopener nofollow'>unity.com</a> for current terms."),
@@ -112,6 +126,8 @@ for eng in ("godot", "unity"):
     first = [t for t in lst if t["level"] == "Beginner"][:10]
     _gp += "<h2>%s learning path</h2><ol class='tseries big'>%s</ol><p><a href='%s%s'>See all %d %s tutorials →</a></p>" % (en, "".join("<li><a href='%s%s'><b>%s</b><small>%s</small></a></li>" % (PREFIX, tpath(t), esc(t["title"]), esc(t["summary"])) for t in first), PREFIX, hub, len(lst), en)
 _gp = "<div class='tcards'><a class='tcard pick' href='%s/godot-tutorials/'><b>Godot tutorials</b><small>Free, light and fast. GDScript, nodes and scenes.</small><span>%d tutorials</span></a><a class='tcard pick' href='%s/unity-tutorials/'><b>Unity tutorials</b><small>The big ecosystem. C#, components and prefabs.</small><span>%d tutorials</span></a><a class='tcard pick' href='%s/unity-vs-godot/'><b>Unity or Godot?</b><small>Not sure which to learn? Start here.</small><span>Comparison</span></a></div>" % (PREFIX, len(GODOT_T), PREFIX, len(UNITY_T), PREFIX) + _gp
+_gp += "<h2>Visual novels</h2><p>Make a story game: <a href='%s/renpy-tutorials/'>Ren\'Py tutorials</a>, or build your own engine in Godot or Unity. <a href='%s/visual-novel-tutorials/'>Visual novel hub →</a></p>" % (PREFIX, PREFIX)
+_gp += "<h2>Friday Night Funkin' modding</h2><p>Make custom songs, characters, stages and scripts for V-Slice: <a href='%s/fnf-modding/'>FNF V-Slice modding tutorials →</a></p>" % PREFIX
 _gp += "<h2>Game mechanics</h2><p>Dialogue, buttons, doors, checkpoints, dash, shooting, inventory and more, each for both engines: <a href='%s/game-mechanics/'>browse the mechanics tutorials →</a></p>" % PREFIX
 _gp += "<h2>Tools that go with the tutorials</h2><div class='links'><a href='%s/level-editor/'>Tile map &amp; dungeon level editor</a><a href='%s/unity-to-godot-cheat-sheet/'>Unity to Godot cheat sheet</a><a href='%s/game-dev-tools/'>Game dev calculators</a><a href='%s/jump-physics-calculator/'>Jump physics calculator</a><a href='%s/tilemap-size-calculator/'>Tilemap size calculator</a><a href='%s/godot-unity-color-converter/'>Godot/Unity color converter</a></div>" % ((PREFIX,) * 6)
 dpage("/game-tutorials/", "Game Dev Tutorials – Free Godot & Unity Courses for Beginners", "Game Dev Tutorials", "Learn to make games with free step-by-step Godot and Unity tutorials: first project, platformer, UI, saving, 3D and publishing.", _gp + ad(),

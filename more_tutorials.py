@@ -1,17 +1,21 @@
 # Godot and Unity tutorial series. Loaded by generate.py after more_gamedev.py.
 # Content lives in tut_godot.py and tut_unity.py (loaded below); this file renders pages, hubs and the Unity vs Godot guide.
 import re as _tre
-GODOT_T = []; UNITY_T = []; RENPY_T = []; FNF_T = []
+GODOT_T = []; UNITY_T = []; RENPY_T = []; FNF_T = []; GUIDE_T = []; CODENAME_T = []
 TUT_NOTE = {"godot": "Written for <b>Godot 4</b> (GDScript). Engine details change between releases, so keep the <a href='https://docs.godotengine.org/' rel='noopener nofollow'>official docs</a> open for the exact version you use.",
             "unity": "Written for <b>Unity 6</b> (6000.x, C#) with the Input System package. Menu names move between versions, so keep the <a href='https://docs.unity3d.com/' rel='noopener nofollow'>official manual</a> open for the exact version you use."}
-ENG = {"godot": ("Godot", "/godot-tutorials/", GODOT_T), "unity": ("Unity", "/unity-tutorials/", UNITY_T), "renpy": ("Ren'Py", "/renpy-tutorials/", RENPY_T), "fnf": ("FNF V-Slice", "/fnf-modding/", FNF_T)}
-TUT_NOTE["fnf"] = "Written for <b>Friday Night Funkin' V-Slice</b> (the 0.3 and later versions, built on Polymod). The game updates often, so keep the <a href='https://funkincrew.github.io/funkin-modding-docs/' rel='noopener nofollow'>official modding docs</a> open and match your <code>api_version</code> to the version you run. This site is not affiliated with the Funkin' Crew."
+ENG = {"godot": ("Godot", "/godot-tutorials/", GODOT_T), "unity": ("Unity", "/unity-tutorials/", UNITY_T), "renpy": ("Ren'Py", "/renpy-tutorials/", RENPY_T), "fnf": ("FNF V-Slice (Base Game)", "/fnf-modding/", FNF_T), "codename": ("Codename Engine", "/codename-engine/", CODENAME_T), "guides": ("How-to guides", "/guides/", GUIDE_T)}
+TUT_NOTE["guides"] = "Every tool linked in this guide runs in your browser. Your files are processed on your device and are not uploaded."
+TUT_NOTE["fnf"] = "Written for <b>Friday Night Funkin' V-Slice</b>, the <b>base game</b> (the 0.3 and later versions, built on Polymod). The game updates often, so keep the <a href='https://funkincrew.github.io/funkin-modding-docs/' rel='noopener nofollow'>official modding docs</a> open and match your <code>api_version</code> to the version you run. This site is not affiliated with the Funkin' Crew."
 
 TUT_NOTE["renpy"] = "Written for <b>Ren'Py 8</b> (Python 3). Ren'Py is free and open source and runs on Windows, Mac, Linux, Android and the web. Keep the <a href='https://www.renpy.org/doc/html/' rel='noopener nofollow'>official documentation</a> open for the exact version you use."
 ENG_LABEL = {"godot": "Godot 4 · GDScript", "unity": "Unity 6 · C#", "renpy": "Ren'Py 8 · Python"}
 ENG_LANG = {"godot": "GDScript", "unity": "C#", "renpy": "Ren'Py"}
-ENG_LABEL["fnf"] = "FNF V-Slice · JSON and HScript"; ENG_LANG["fnf"] = "JSON"
-TRACKS = ["Start here", "Story and characters", "Choices and systems", "Custom content", "Port from Psych Engine", "Scripting", "Build a 2D platformer", "Core systems", "Game mechanics", "Visual novels", "Visual effects and feel", "3D", "Fix and optimise", "Polish and ship", "Your level editor in the engine"]
+ENG_LABEL["fnf"] = "FNF V-Slice (Base Game) · JSON and HScript"; ENG_LANG["fnf"] = "JSON"
+TUT_NOTE["codename"] = "Written for <b>Codename Engine</b>, a community Friday Night Funkin' engine with its own XML data and HScript-style scripting (not the V-Slice base game). The engine changes, so keep the <a href='https://codename-engine.com/' rel='noopener nofollow'>official Codename Engine site and wiki</a> open. This site is not affiliated with the Codename Engine team."
+ENG_LABEL["codename"] = "Codename Engine · XML and HScript"; ENG_LANG["codename"] = "XML"
+ENG_LABEL["guides"] = "How-to guide"; ENG_LANG["guides"] = "text"
+TRACKS = ["Start here", "Reference", "Migration", "Release and share", "Story and characters", "Choices and systems", "Custom content", "Port from Psych Engine", "Scripting", "PDF tools", "Image tools", "Video and audio", "Developer tools", "QR codes and security", "Game design maths", "Game art and audio", "Build a 2D platformer", "Core systems", "Game mechanics", "Visual novels", "Visual effects and feel", "3D", "Fix and optimise", "Polish and ship", "Your level editor in the engine"]
 
 def _inl(s):
     s = esc(s)
@@ -40,14 +44,16 @@ def G(*a, **k): _T("godot", *a, **k)
 def U(*a, **k): _T("unity", *a, **k)
 def R(*a, **k): _T("renpy", *a, **k)
 def FN(*a, **k): _T("fnf", *a, **k)
+def CN(*a, **k): _T("codename", *a, **k)
+def GU(*a, **k): _T("guides", *a, **k)
 
-for _tf in ("tut_godot.py", "tut_unity.py", "tut_godot2.py", "tut_unity2.py", "tut_renpy.py", "tut_renpy2.py", "tut_renpy3.py", "tut_unity4.py", "tut_godot4.py", "tut_fnf.py", "tut_fnf2.py", "tut_godot3.py", "tut_unity3.py"):
+for _tf in ("tut_godot.py", "tut_unity.py", "tut_godot2.py", "tut_unity2.py", "tut_renpy.py", "tut_renpy2.py", "tut_renpy3.py", "tut_unity4.py", "tut_godot4.py", "tut_fnf.py", "tut_fnf2.py", "tut_fnf3.py", "tut_codename.py", "tut_guides1.py", "tut_guides2.py", "tut_guides3.py", "tut_godot3.py", "tut_unity3.py"):
     if os.path.exists(os.path.join(ROOT, _tf)): exec(compile(open(os.path.join(ROOT, _tf), encoding="utf-8").read(), _tf, "exec"), globals())
 
 def tpath(t): return "%s%s/" % (ENG[t["eng"]][1], t["slug"])
 TUT_LINKS_G = [(t["title"], tpath(t)) for t in GODOT_T]; TUT_LINKS_U = [(t["title"], tpath(t)) for t in UNITY_T]
 GODOT_LINKS = TUT_LINKS_G; UNITY_LINKS = TUT_LINKS_U
-RENPY_LINKS = [(t["title"], tpath(t)) for t in RENPY_T]; FNF_LINKS = [(t["title"], tpath(t)) for t in FNF_T]
+RENPY_LINKS = [(t["title"], tpath(t)) for t in RENPY_T]; FNF_LINKS = [(t["title"], tpath(t)) for t in FNF_T]; CODENAME_LINKS = [(t["title"], tpath(t)) for t in CODENAME_T]; GUIDES_LINKS = [(t["title"], tpath(t)) for t in GUIDE_T]
 def _lvl(l): return {"Beginner": "🟢 Beginner", "Intermediate": "🟡 Intermediate", "Advanced": "🔴 Advanced"}.get(l, l)
 def _card(t):
     return "<a class='tcard' href='%s%s'><b>%s</b><small>%s</small><span>%s · %s min</span></a>" % (PREFIX, tpath(t), esc(t["title"]), esc(t["summary"]), _lvl(t["level"]), t["mins"])
@@ -70,32 +76,34 @@ def _page(t, i):
     ser = "<h2>All %s tutorials</h2><ol class='tseries'>%s</ol>" % (en, "".join("<li%s><a href='%s%s'>%s</a></li>" % (" class='on'" if x is t else "", PREFIX, tpath(x), esc(x["title"])) for x in lst))
     ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": t["title"], "description": t["summary"], "proficiencyLevel": t["level"],
         "about": en, "inLanguage": "en", "isPartOf": {"@type": "CreativeWorkSeries", "name": "%s tutorials" % en}}) + "</script>"
-    faq = t["faq"] or [("Which %s version is this for?" % en, {"fnf": "V-Slice (Friday Night Funkin' 0.3 and later). Always match the api_version in your mod to the game version.", "godot": "Godot 4.x. Most of it also works across 4.x releases.", "unity": "Unity 6 (6000.x). Most of it works in Unity 2022 LTS too, with small API name differences noted in the text.", "renpy": "Ren'Py 8.x. Almost everything also works in Ren'Py 7.x."}[t["eng"]])]
+    faq = t["faq"] or [(("Which browsers does this work in?" if t["eng"] == "guides" else "Which %s version is this for?" % en), {"codename": "Codename Engine (the current public release). Mods can break between engine versions, so check the wiki.", "fnf": "V-Slice, the base game (Friday Night Funkin' 0.3 and later). Always match the api_version in your mod to the game version.", "godot": "Godot 4.x. Most of it also works across 4.x releases.", "unity": "Unity 6 (6000.x). Most of it works in Unity 2022 LTS too, with small API name differences noted in the text.", "renpy": "Ren'Py 8.x. Almost everything also works in Ren'Py 7.x.", "guides": "Any modern desktop or mobile browser. No sign-up or install is needed."}[t["eng"]])]
     rel = "".join("<a href='%s%s'>%s</a>" % (PREFIX, tpath(x), esc(x["title"])) for x in lst if x is not t and x["track"] == t["track"])[:4000]
     relh = ("<h2>More in this track</h2><div class='links'>%s</div>" % rel) if rel else ""
     tool_shell(tpath(t), "%s – %s Tutorial" % (t["title"], en), t["title"], t["summary"], h + ser + relh, "", faq=faq, rel="", head=ld)
 
-for _eng in ("godot", "unity", "renpy", "fnf"):
+for _eng in ("godot", "unity", "renpy", "fnf", "codename", "guides"):
     for _i, _t in enumerate(ENG[_eng][2]): _page(_t, _i)
 
 def _hub(eng):
-    en, hub, lst = ENG[eng]; other = ENG["unity" if eng == "godot" else "godot"]; isr = eng in ("renpy", "fnf")
+    en, hub, lst = ENG[eng]; other = ENG["unity" if eng == "godot" else "godot"]; isr = eng in ("renpy", "fnf", "codename")
     h = "<p class='note'>%s</p>" % TUT_NOTE[eng] + "<p><b>%d free tutorials</b>, written as projects you build step by step. Every tutorial has copy-paste code, an explanation of why it works, and a list of the mistakes people hit most. No sign-up.</p>" % len(lst)
-    if eng == "fnf": h += "<p><a href='%s/game-tutorials/'>← All game dev tutorials</a> · <a href='https://funkincrew.github.io/funkin-modding-docs/' rel='noopener nofollow'>Official modding docs</a></p>" % PREFIX
+    if eng == "codename": h += "<p><a href='%s/game-tutorials/'>← All game dev tutorials</a> · <a href='%s/fnf-modding/'>V-Slice (base game) tutorials</a> · <a href='https://codename-engine.com/' rel='noopener nofollow'>Official site</a></p>" % (PREFIX, PREFIX)
+    elif eng == "fnf": h += "<p><a href='%s/game-tutorials/'>← All game dev tutorials</a> · <a href='%s/codename-engine/'>Codename Engine tutorials</a> · <a href='https://funkincrew.github.io/funkin-modding-docs/' rel='noopener nofollow'>Official modding docs</a></p>" % (PREFIX, PREFIX)
     elif isr: h += "<p><a href='%s/game-tutorials/'>← All game dev tutorials</a> · <a href='%s/visual-novel-tutorials/'>Visual novel hub</a> · <a href='%s/visual-novel-script-converter/'>Script converter tool</a></p>" % (PREFIX, PREFIX, PREFIX)
     else: h += "<p><a href='%s/game-tutorials/'>← All game dev tutorials</a> · <a href='%s%s'>%s tutorials</a> · <a href='%s/unity-vs-godot/'>Unity or Godot?</a> · <a href='%s/level-editor/'>Free level editor</a></p>" % (PREFIX, PREFIX, other[1], other[0], PREFIX, PREFIX)
     if lst: h += "<h2>Start with this one</h2><div class='tcards'>%s</div>" % _card(lst[0])
     for tr in TRACKS:
         items = [t for t in lst if t["track"] == tr]
         if items: h += "<h2>%s</h2><div class='tcards'>%s</div>" % (esc(tr), "".join(_card(t) for t in items))
-    if eng == "fnf": h += ad() + "<h2>Related</h2><div class='links'><a href='%s/game-tutorials/'>All game tutorials</a><a href='%s/psych-to-vslice-character-converter/'>Psych to V-Slice character converter</a><a href='%s/json-formatter/'>JSON formatter</a></div>" % (PREFIX, PREFIX, PREFIX)
+    if eng == "codename": h += ad() + "<h2>Related</h2><div class='links'><a href='%s/game-tutorials/'>All game tutorials</a><a href='%s/fnf-modding/'>V-Slice (base game) tutorials</a><a href='%s/json-formatter/'>JSON formatter</a></div>" % (PREFIX, PREFIX, PREFIX)
+    elif eng == "fnf": h += ad() + "<h2>Related</h2><div class='links'><a href='%s/game-tutorials/'>All game tutorials</a><a href='%s/psych-to-vslice-character-converter/'>Psych to V-Slice character converter</a><a href='%s/json-formatter/'>JSON formatter</a></div>" % (PREFIX, PREFIX, PREFIX)
     elif isr: h += ad() + "<h2>Related</h2><div class='links'><a href='%s/visual-novel-tutorials/'>Visual novels in Godot and Unity</a><a href='%s/visual-novel-script-converter/'>Visual novel script converter</a><a href='%s/game-tutorials/'>All game tutorials</a></div>" % (PREFIX, PREFIX, PREFIX)
     else:
         h += ad() + "<h2>Quick references</h2><div class='links'><a href='%s/unity-to-godot-cheat-sheet/'>Unity → Godot cheat sheet</a><a href='%s/godot-node-callbacks/'>Godot node callbacks</a><a href='%s/unity-lifecycle-order/'>Unity lifecycle order</a><a href='%s/game-dev-tools/'>Game dev calculators</a></div>" % (PREFIX, PREFIX, PREFIX, PREFIX)
-    dpage(hub, ("FNF V-Slice Modding Tutorials – Songs, Characters, Stages and HScript" if eng == "fnf" else "%s Tutorials for Beginners – Free Step-by-Step %s Guides" % (en, en)), ("FNF V-Slice Modding Tutorials" if eng == "fnf" else "%s Tutorials" % en),
-          ("Free step-by-step Friday Night Funkin V-Slice modding tutorials: your first mod, custom songs, characters, stages, note styles, HScript and fixing errors." if eng == "fnf" else "Free step-by-step Ren'Py tutorials: your first visual novel, characters, choices, variables, save screens, music and releasing on PC, Android and web." if isr else "Free step-by-step %s tutorials: first project, 2D platformer, UI, saving, 3D, audio and exporting. Copy-paste code and fixes for common errors." % en), h,
+    dpage(hub, ("Codename Engine Modding Tutorials – Songs, Characters, Stages and Scripts" if eng == "codename" else "FNF V-Slice (Base Game) Modding Tutorials – Songs, Characters, Stages and HScript" if eng == "fnf" else "%s Tutorials for Beginners – Free Step-by-Step %s Guides" % (en, en)), ("Codename Engine Tutorials" if eng == "codename" else "FNF V-Slice (Base Game) Tutorials" if eng == "fnf" else "%s Tutorials" % en),
+          ("Free step-by-step Codename Engine modding tutorials: install, folder structure, songs, characters, stages, weeks, scripts and events." if eng == "codename" else "Free step-by-step Friday Night Funkin V-Slice (base game) modding tutorials: your first mod, custom songs, characters, stages, note styles, HScript and fixing errors." if eng == "fnf" else "Free step-by-step Ren'Py tutorials: your first visual novel, characters, choices, variables, save screens, music and releasing on PC, Android and web." if isr else "Free step-by-step %s tutorials: first project, 2D platformer, UI, saving, 3D, audio and exporting. Copy-paste code and fixes for common errors." % en), h,
           faq=[("Are these %s tutorials free?" % en, "Yes. Everything is free to read with no account."), ("Do I need programming experience?", "No. The beginner track starts from installing the engine and explains each line of code."), ("Which version do the tutorials use?", _tre.sub("<[^>]+>", "", TUT_NOTE[eng]))])
-_hub("godot"); _hub("unity"); _hub("renpy"); _hub("fnf")
+_hub("godot"); _hub("unity"); _hub("renpy"); _hub("fnf"); _hub("codename")
 
 # ---------------- Unity or Godot
 _cmp = [("Cost and licence", "Free and open source (MIT licence). No fees, no revenue limits, you own everything.", "Free Unity Personal plan below a revenue/funding threshold, paid plans above it. Not open source. Check <a href='https://unity.com/pricing' rel='noopener nofollow'>unity.com</a> for current terms."),
@@ -127,7 +135,7 @@ for eng in ("godot", "unity"):
     _gp += "<h2>%s learning path</h2><ol class='tseries big'>%s</ol><p><a href='%s%s'>See all %d %s tutorials →</a></p>" % (en, "".join("<li><a href='%s%s'><b>%s</b><small>%s</small></a></li>" % (PREFIX, tpath(t), esc(t["title"]), esc(t["summary"])) for t in first), PREFIX, hub, len(lst), en)
 _gp = "<div class='tcards'><a class='tcard pick' href='%s/godot-tutorials/'><b>Godot tutorials</b><small>Free, light and fast. GDScript, nodes and scenes.</small><span>%d tutorials</span></a><a class='tcard pick' href='%s/unity-tutorials/'><b>Unity tutorials</b><small>The big ecosystem. C#, components and prefabs.</small><span>%d tutorials</span></a><a class='tcard pick' href='%s/unity-vs-godot/'><b>Unity or Godot?</b><small>Not sure which to learn? Start here.</small><span>Comparison</span></a></div>" % (PREFIX, len(GODOT_T), PREFIX, len(UNITY_T), PREFIX) + _gp
 _gp += "<h2>Visual novels</h2><p>Make a story game: <a href='%s/renpy-tutorials/'>Ren\'Py tutorials</a>, or build your own engine in Godot or Unity. <a href='%s/visual-novel-tutorials/'>Visual novel hub →</a></p>" % (PREFIX, PREFIX)
-_gp += "<h2>Friday Night Funkin' modding</h2><p>Make custom songs, characters, stages and scripts for V-Slice: <a href='%s/fnf-modding/'>FNF V-Slice modding tutorials →</a></p>" % PREFIX
+_gp += "<h2>Friday Night Funkin' modding</h2><p>Make custom songs, characters, stages and scripts for V-Slice (the base game): <a href='%s/fnf-modding/'>FNF V-Slice modding tutorials →</a> Or for the community engine: <a href='%s/codename-engine/'>Codename Engine tutorials →</a></p>" % (PREFIX, PREFIX)
 _gp += "<h2>Game mechanics</h2><p>Dialogue, buttons, doors, checkpoints, dash, shooting, inventory and more, each for both engines: <a href='%s/game-mechanics/'>browse the mechanics tutorials →</a></p>" % PREFIX
 _gp += "<h2>Tools that go with the tutorials</h2><div class='links'><a href='%s/level-editor/'>Tile map &amp; dungeon level editor</a><a href='%s/unity-to-godot-cheat-sheet/'>Unity to Godot cheat sheet</a><a href='%s/game-dev-tools/'>Game dev calculators</a><a href='%s/jump-physics-calculator/'>Jump physics calculator</a><a href='%s/tilemap-size-calculator/'>Tilemap size calculator</a><a href='%s/godot-unity-color-converter/'>Godot/Unity color converter</a></div>" % ((PREFIX,) * 6)
 dpage("/game-tutorials/", "Game Dev Tutorials – Free Godot & Unity Courses for Beginners", "Game Dev Tutorials", "Learn to make games with free step-by-step Godot and Unity tutorials: first project, platformer, UI, saving, 3D and publishing.", _gp + ad(),

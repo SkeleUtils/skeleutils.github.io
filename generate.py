@@ -310,7 +310,7 @@ write("/image-tools/", page("Free Image Converters & Tools – No Upload", "Conv
 for t_, p_ in img_links[:12]: popular.append((t_, p_))
 
 import sys as _sys
-_MODS = ("extra_tools.py", "more_text.py", "more_calc.py", "more_currency.py", "more_media.py", "more_data.py", "more_content.py", "more_sourced.py", "more_creative.py", "more_gamedev.py", "more_tutorials.py", "more_vn.py", "more_fnf.py", "more_tz.py", "more_tests.py", "more_unicode.py", "more_editors.py", "more_study.py", "more_niche.py")
+_MODS = ("extra_tools.py", "more_text.py", "more_calc.py", "more_currency.py", "more_media.py", "more_data.py", "more_content.py", "more_sourced.py", "more_creative.py", "more_gamedev.py", "more_tutorials.py", "more_vn.py", "more_fnf.py", "more_guides.py", "more_tz.py", "more_tests.py", "more_unicode.py", "more_editors.py", "more_study.py", "more_niche.py")
 _SKIP = set(x.strip().lower() for x in cfg.get("skip_modules", []) or [])
 _args = _sys.argv[1:]
 if "--list" in _args or "-h" in _args or "--help" in _args:
@@ -359,7 +359,7 @@ for _name, _hub, _hp, _via in (("TEXT_LINKS", "Text & dev tools", "/text-tools/"
                                ("NICHE_LINKS", "Niche tools", "/niche-tools/", None), ("RES_LINKS", "Screen resolutions", "/screen-resolutions/", [("Reference", "/reference/")]), ("DL_LINKS", "Download time", "/download-time/", [("Reference", "/reference/")]), ("MUSIC_ALLL", "Music tools", "/music-tools/", None), ("ART_ALL", "Art tools", "/art-tools/", None), ("GDEV_LINKS_T", "Game dev tools", "/game-dev-tools/", None), ("TZ_LINKS", "Time zone converters", "/timezone-converters/", None), ("GT_LINKS_T", "Game & hardware tests", "/game-tests/", None), ("GTA_LINKS", "GTA 6 tools", "/gta-6-tools/", None), ("UNI_LINKS", "Unicode symbols", "/unicode/", None), ("UNI_HUBLINKS", "Unicode symbols", "/unicode/", None), ("ED_LINKS", "Editors & recorders", "/editors/", None), ("STUDY_LINKS", "Study guides", "/study/", None), ("FIN_LINKS", "US tax reference", "/us-tax-reference/", None), ("TRAVEL_LINKS", "City distances", "/distance-between-cities/", None), ("TD_LINKS", "Time difference", "/time-difference/", [("Reference", "/reference/")]),
                                ("CS_LINKS", "Cheat sheets", "/cheat-sheets/", [("Reference", "/reference/")]), ("GL_LINKS", "Glossary", "/glossary/", [("Reference", "/reference/")]), ("HT_LINKS", "HTTP status codes", "/http-status-codes/", [("Reference", "/reference/")]),
                                ("VS_LINKS", "Comparisons", "/compare/", [("Reference", "/reference/")]),
-                               ("GODOT_LINKS", "Godot tutorials", "/godot-tutorials/", [("Game tutorials", "/game-tutorials/")]), ("UNITY_LINKS", "Unity tutorials", "/unity-tutorials/", [("Game tutorials", "/game-tutorials/")]), ("RENPY_LINKS", "Ren'Py tutorials", "/renpy-tutorials/", [("Game tutorials", "/game-tutorials/")]), ("FNF_LINKS", "FNF modding", "/fnf-modding/", [("Game tutorials", "/game-tutorials/")])):
+                               ("GODOT_LINKS", "Godot tutorials", "/godot-tutorials/", [("Game tutorials", "/game-tutorials/")]), ("UNITY_LINKS", "Unity tutorials", "/unity-tutorials/", [("Game tutorials", "/game-tutorials/")]), ("RENPY_LINKS", "Ren'Py tutorials", "/renpy-tutorials/", [("Game tutorials", "/game-tutorials/")]), ("FNF_LINKS", "FNF modding", "/fnf-modding/", [("Game tutorials", "/game-tutorials/")]), ("CODENAME_LINKS", "Codename Engine", "/codename-engine/", [("Game tutorials", "/game-tutorials/")]), ("GUIDES_LINKS", "How-to guides", "/guides/", [])):
     if _name in _G: _reg(_G[_name], _hub, _hp, _via)
 for _f, _t, _p in _G.get("cur_links", []): CR.setdefault(_p, [("Currency converter", "/currency-converter/")])
 for _n, _l in _G.get("cook_paths", {}).items():
@@ -368,7 +368,7 @@ for _ck, (_cn, _us) in CATS.items():
     for _i, _j in all_pairs[_ck]: CR.setdefault("/%s-to-%s/" % (sl(_us[_i]), sl(_us[_j])), [("Converters", "/converters/"), (_cn, "/%s/" % _ck)])
     CR.setdefault("/%s/" % _ck, [("Converters", "/converters/")])
 for _p in ("/glossary/", "/http-status-codes/", "/compare/", "/cheat-sheets/", "/monitor-sizes/", "/screen-resolutions/", "/download-time/", "/time-difference/"): CR.setdefault(_p, [("Reference", "/reference/")])
-for _p in ("/godot-tutorials/", "/unity-tutorials/", "/unity-vs-godot/", "/game-mechanics/", "/renpy-tutorials/", "/fnf-modding/", "/visual-novel-tutorials/", "/visual-novel-script-converter/", "/psych-to-vslice-character-converter/"): CR.setdefault(_p, [("Game tutorials", "/game-tutorials/")])
+for _p in ("/godot-tutorials/", "/unity-tutorials/", "/unity-vs-godot/", "/game-mechanics/", "/renpy-tutorials/", "/fnf-modding/", "/codename-engine/", "/guides/", "/visual-novel-tutorials/", "/visual-novel-script-converter/", "/psych-to-vslice-character-converter/"): CR.setdefault(_p, [("Game tutorials", "/game-tutorials/")])
 for _p in ("/game-tutorials/", "/niche-tools/", "/study/", "/game-tests/", "/gta-6-tools/", "/unicode/", "/editors/", "/timezone-converters/", "/music-tools/", "/art-tools/", "/game-dev-tools/", "/us-tax-reference/", "/distance-between-cities/", "/qr-tools/", "/pdf-tools/", "/image-tools/", "/text-tools/", "/calculators/", "/gaming-tools/", "/cooking/", "/currency-converter/", "/reference/", "/converters/"): CR.setdefault(_p, [("All tools", "/all-tools/")])
 _nb = 0
 for _p, _trail in CR.items():

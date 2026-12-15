@@ -117,6 +117,7 @@ def convert_lane(lane, must_hit):
         return lane                  # 0-3 player, 4-7 opponent
     return (lane + 4) % 8            # swap sides
 """, "Python"),
+   ("Try the free converter", "Paste a Psych chart into the free [Psych to V-Slice chart converter](/psych-to-vslice-chart-converter/). It does the lane remap above and writes the chart and metadata files. It does not convert events or custom note types."),
    ("Import into the Chart Editor", "The V-Slice Chart Editor can import charts from older versions, and community tools can write a V-Slice chart. After converting, open the song in the [Chart Editor](/fnf-modding/chart-a-custom-song/), check that the player's notes line up with the player's vocals and fix anything wrong. Save as `.fnfc` if you want to share it as one file."),
    ("Audio", "Psych uses `Inst.ogg` and a single `Voices.ogg`. V-Slice wants `Inst.ogg` and **one voices file per character**: `Voices-bf.ogg`, `Voices-dad.ogg`, and so on, and the metadata lists which belongs to whom in `playerVocals` and `opponentVocals`. If you only have a combined vocal track, use it as the player's track. Splitting it into two parts needs the original stems."),
    ("Events", "Common Psych events (camera follow, camera zoom, play animation, change BPM and scroll speed) have V-Slice equivalents as chart events. Custom Psych events with their own Lua need a V-Slice [script](/fnf-modding/psych-lua-to-hscript/).")],
@@ -128,6 +129,7 @@ FN("port-psych-weeks-to-vslice-levels", "Port a Psych week to a V-Slice level", 
   "Convert the week JSON so your songs show up in Story Mode and Freeplay.",
   ["The week and level formats", "Field map", "Showing songs only in Freeplay"],
   [("Psych week", "A Psych week file is `weeks/<week>.json`, with fields such as `songs` (a list of song names, icons and colours), `weekCharacters`, `weekBackground`, `storyName`, `weekName`, `hideStoryMode` and `hideFreeplay`."),
+   ("Try the tool", "Paste your week JSON into the free [Psych week to V-Slice level converter](/psych-to-vslice-week-converter/) for a starting level file."),
    ("V-Slice level", "The V-Slice equivalent is `data/levels/<level>.json`, shown in the [custom songs tutorial](/fnf-modding/add-a-custom-song/). The map:\n\n- `storyName` becomes `name`.\n- The song names in `songs` become the song IDs in `songs` (use the same IDs as the folders in `data/songs`).\n- `hideStoryMode: true` becomes `visible: false`, which keeps the songs in Freeplay only.\n- `weekCharacters` become `props` with their own spritesheets under `images/storymenu/props`.\n- The week image (`images/storymenu/<week>.png`) becomes the `titleAsset`.\n- The background colour is a hex string in `background`.", """{
   "version": "1.0.0",
   "name": "YOUR NEW WEEK",

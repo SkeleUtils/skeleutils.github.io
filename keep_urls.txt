@@ -1,0 +1,2 @@
+# Paths here are never pruned, even if they match a prune rule. One per line, e.g. /distance-london-to-lagos/
+# Tip: export the Pages report from Search Console (Performance > Pages > Export) and paste any URL with impressions here.

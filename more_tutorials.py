@@ -56,7 +56,7 @@ def MC(*a, **k): _T("mc", *a, **k)
 def SK(*a, **k): _T("silksong", *a, **k)
 def GU(*a, **k): _T("guides", *a, **k)
 
-for _tf in ("tut_godot.py", "tut_unity.py", "tut_godot2.py", "tut_unity2.py", "tut_renpy.py", "tut_renpy2.py", "tut_renpy3.py", "tut_unity4.py", "tut_godot4.py", "tut_fnf.py", "tut_fnf2.py", "tut_fnf3.py", "tut_fnf4.py", "tut_codename.py", "tut_hk.py", "tut_mc1.py", "tut_mc2.py", "tut_silksong.py", "tut_guides1.py", "tut_guides2.py", "tut_guides3.py", "tut_godot3.py", "tut_unity3.py"):
+for _tf in ("tut_godot.py", "tut_unity.py", "tut_godot2.py", "tut_unity2.py", "tut_renpy.py", "tut_renpy2.py", "tut_renpy3.py", "tut_unity4.py", "tut_godot4.py", "tut_fnf.py", "tut_fnf2.py", "tut_fnf3.py", "tut_fnf4.py", "tut_fnf5.py", "tut_fnf6.py", "tut_codename.py", "tut_hk.py", "tut_mc1.py", "tut_mc2.py", "tut_silksong.py", "tut_guides1.py", "tut_guides2.py", "tut_guides3.py", "tut_godot3.py", "tut_unity3.py"):
     if os.path.exists(os.path.join(ROOT, _tf)): exec(compile(open(os.path.join(ROOT, _tf), encoding="utf-8").read(), _tf, "exec"), globals())
 
 def tpath(t): return "%s%s/" % (ENG[t["eng"]][1], t["slug"])
